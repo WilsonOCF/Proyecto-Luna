@@ -10,7 +10,7 @@ import 'package:lueur/features/luna/presentation/widgets/luna_ui.dart';
 import 'package:video_player/video_player.dart';
 
 /// Un video de la dosis de risa, guardado dentro de la app (assets/videos).
-/// Clips de Mixkit (licencia gratuita, uso libre en apps).
+/// Videos aportados por el equipo.
 class DoseVideo {
   final String asset;
   final String title;
@@ -20,32 +20,38 @@ class DoseVideo {
 }
 
 const kDoseVideos = [
-  DoseVideo('assets/videos/risa_1476.mp4',
-      'Este perro no suelta la pelota ni en el río', 'animales', 'animales'),
   DoseVideo(
-      'assets/videos/risa_4627.mp4',
-      'Cuando limpias la casa con tu canción favorita',
-      'absurdo',
-      'humor absurdo'),
-  DoseVideo('assets/videos/risa_1547.mp4',
-      'Un gato encontró su nuevo hogar: un sombrero', 'animales', 'animales'),
+      'assets/videos/risa_01.mp4',
+      'Cuando el perro también se matriculó en la clase',
+      'animales',
+      'animales'),
+  DoseVideo('assets/videos/risa_02.mp4',
+      'Concierto en vivo con su fan número uno', 'animales', 'animales'),
   DoseVideo(
-      'assets/videos/risa_3469.mp4',
-      'Concierto en vivo… con un cucharón de micrófono',
-      'absurdo',
-      'humor absurdo'),
-  DoseVideo('assets/videos/risa_34466.mp4',
-      'La risa de bebé que te arregla el día', 'bebes', 'bebés'),
-  DoseVideo('assets/videos/risa_44877.mp4', 'Ensayando pasos frente al espejo',
-      'absurdo', 'humor absurdo'),
-  DoseVideo('assets/videos/risa_1494.mp4',
-      'Un pug con más energía que tú un lunes', 'animales', 'animales'),
-  DoseVideo('assets/videos/risa_3363.mp4',
-      'El dominó más satisfactorio del día', 'fails', 'cosas satisfactorias'),
-  DoseVideo('assets/videos/risa_4576.mp4',
-      'Cuando por fin te sale el código a la primera', 'sketches', 'sketches'),
-  DoseVideo('assets/videos/risa_42736.mp4',
-      'Este perro sonríe más que tú en foto grupal', 'animales', 'animales'),
+      'assets/videos/risa_03.mp4',
+      'Cuando sales corriendo del salón y el piso no coopera',
+      'fails',
+      'caídas'),
+  DoseVideo(
+      'assets/videos/risa_04.mp4',
+      'Exponiendo el sistema solar con toda la confianza',
+      'sketches',
+      'momentos de clase'),
+  DoseVideo('assets/videos/risa_05.mp4',
+      'El perro y el gato que se cuidan la espalda', 'animales', 'animales'),
+  DoseVideo('assets/videos/risa_06.mp4',
+      'Un hámster con espíritu de atleta olímpico', 'animales', 'animales'),
+  DoseVideo('assets/videos/risa_07.mp4',
+      'Este perro baila mejor que tú en la fiesta', 'animales', 'animales'),
+  DoseVideo('assets/videos/risa_08.mp4', 'El paseo más feliz del mundo',
+      'animales', 'animales'),
+  DoseVideo(
+      'assets/videos/risa_09.mp4',
+      'Cachorros que encontraron su cama perfecta: unas crocs',
+      'animales',
+      'animales'),
+  DoseVideo('assets/videos/risa_10.mp4',
+      'El gato y la cacatúa no se ponen de acuerdo', 'animales', 'animales'),
 ];
 
 /// Dosis de risa estilo TikTok: 10 videos dentro de la app, se desliza hacia
