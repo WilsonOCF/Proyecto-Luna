@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luna — mockup (tu compañera que te recuerda)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" />
+<style>
+  /* Fuentes y assets reales de la app (carpeta frontend/assets) */
+  @font-face { font-family: Nunito; font-weight: 300; src: url("../frontend/assets/fonts/Nunito-Light.ttf"); }
+  @font-face { font-family: Nunito; font-weight: 400; src: url("../frontend/assets/fonts/Nunito-Regular.ttf"); }
+  @font-face { font-family: Nunito; font-weight: 500; src: url("../frontend/assets/fonts/Nunito-Medium.ttf"); }
+  @font-face { font-family: Nunito; font-weight: 600; src: url("../frontend/assets/fonts/Nunito-SemiBold.ttf"); }
+  @font-face { font-family: Nunito; font-weight: 700; src: url("../frontend/assets/fonts/Nunito-Bold.ttf"); }
+  @font-face { font-family: DMSerif; font-style: normal; src: url("../frontend/assets/fonts/DMSerifDisplay-Regular.ttf"); }
+  @font-face { font-family: DMSerif; font-style: italic; src: url("../frontend/assets/fonts/DMSerifDisplay-Italic.ttf"); }
+
+  :root {
+    /* Sunrise (tema claro de la app) */
+    --bg: #FFF4E9; --surface: #FFFFFF; --text: #3A2A1E; --sec: #8C6A52;
+    --border: #FFE3CC; --primary: #FF8A5B; --container: #FFD9BB; --wash: #FFE9D6;
+    --btn: #C24A0A; --amber: #FFC168; --lilac: #B7AEDC; --lilac-tint: #D9D4ED;
+    --g1: #B23A0A; --g2: #CC5013; --title: #B23A0A; --nav: #FFFBF6; --shadow: 0 6px 18px rgba(194,74,10,.10);
+    --ok: #2D6A4F;
+  }
+  .dark {
+    --bg: #2B2138; --surface: #3E3952; --text: #F8F2E7; --sec: #C9B7D6;
+    --border: #4E4A64; --primary: #B7AEDC; --container: #454F6C; --wash: #3A3350;
+    --btn: #8B7FD0; --amber: #F5C86F; --nav: #342C45; --shadow: 0 6px 18px rgba(0,0,0,.25);
+    --g1: #5B3FA8; --g2: #7B5FC9; --title: #D9D4ED; --ok: #6FCFB0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: Nunito, system-ui, sans-serif; background: #EDE5DA; color: #3A2A1E; }
+  button { font: inherit; cursor: pointer; border: 0; }
+
+  .layout { display: grid; grid-template-columns: 330px 1fr; height: 100vh; }
+  aside { background: #fff; border-right: 1px solid #E8DDD0; padding: 20px 18px; overflow: auto; }
+  aside h1 { font-family: DMSerif; font-style: italic; font-weight: 400; font-size: 26px; margin: 0 0 2px; color: #B23A0A; }
+  aside .sub { color: #8C6A52; font-size: 13px; margin: 0 0 16px; line-height: 1.4; }
+  .lbl { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8C6A52; margin: 16px 0 6px; font-weight: 700; }
+  .sbtn { display: block; width: 100%; text-align: left; background: transparent; padding: 8px 10px; border-radius: 10px; color: #3A2A1E; font-weight: 600; font-size: 14px; }
+  .sbtn:hover { background: #FFF4E9; }
+  .sbtn.on { background: #FFE3CC; }
+  .sbtn small { display: block; font-weight: 400; color: #8C6A52; font-size: 11.5px; }
+  .switch { display: flex; gap: 6px; }
+  .switch button { flex: 1; padding: 8px; border-radius: 999px; background: #FFF4E9; color: #3A2A1E; font-weight: 700; font-size: 13px; border: 1px solid #FFE3CC; }
+  .switch button.on { background: #C24A0A; color: #fff; border-color: #C24A0A; }
+  .note { background: #FFF4E9; border: 1px solid #FFE3CC; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.45; margin-top: 14px; }
+  .note b { color: #B23A0A; }
+
+  main { display: grid; place-items: center; padding: 16px; overflow: auto; }
+  .phone { width: 390px; height: 800px; max-height: calc(100vh - 32px); background: #1b1512; border-radius: 44px; padding: 11px; box-shadow: 0 24px 50px rgba(60,30,10,.25); }
+  .device { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--bg); color: var(--text); display: flex; flex-direction: column; transition: background .25s; }
+  .status { display: flex; justify-content: space-between; padding: 10px 22px 4px; font-size: 13px; font-weight: 700; flex: none; }
+  .body { flex: 1; overflow-y: auto; padding: 8px 20px 20px; scrollbar-width: none; }
+  .body::-webkit-scrollbar { display: none; }
+
+  /* ---- barra inferior (misma pastilla de la app) ---- */
+  .nav { flex: none; margin: 0 12px 12px; background: var(--nav); border: 1px solid var(--border); border-radius: 30px; padding: 6px; display: flex; box-shadow: var(--shadow); }
+  .nav button { flex: 1; background: transparent; border-radius: 24px; padding: 8px 0 7px; color: var(--sec); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
+  .nav button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nav button.on { background: var(--wash); color: var(--primary); }
+  .dark .nav button.on { color: var(--lilac); }
+  .nav button.on::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; position: absolute; bottom: 1px; }
+  .nav .lock { position: absolute; top: 3px; right: 16px; font-size: 9px; }
+
+  /* ---- piezas ---- */
+  h2.serif, .serif { font-family: DMSerif; font-style: italic; font-weight: 400; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--container); display: grid; place-items: center; font-weight: 700; font-size: 20px; }
+  .iconbtn { width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--primary); display: grid; place-items: center; font-size: 22px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px 16px; box-shadow: var(--shadow); margin: 12px 0; }
+  .hero { position: relative; background: linear-gradient(135deg, var(--g1), var(--g2)); color: #fff; border-radius: 26px; padding: 20px 18px; display: flex; align-items: center; gap: 4px; min-height: 148px; overflow: hidden; box-shadow: var(--shadow); }
+  .hero .t { flex: 1; font-family: DMSerif; font-style: italic; font-size: 21px; line-height: 1.25; z-index: 1; }
+  .hero .t small { display: block; font-family: Nunito; font-style: normal; font-size: 12.5px; opacity: .9; margin-top: 8px; }
+  .luna { width: 128px; flex: none; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .bond { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--sec); margin: 12px 2px 0; }
+  .bond .bar { flex: 1; height: 8px; border-radius: 99px; background: var(--wash); overflow: hidden; }
+  .bond .bar i { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--amber), var(--primary)); border-radius: 99px; }
+  .dark .bond .bar i { background: linear-gradient(90deg, var(--lilac), #7B5FC9); }
+  .h3 { font-size: 15px; font-weight: 700; margin: 18px 2px 8px; }
+  .h3 small { font-weight: 600; color: var(--primary); float: right; font-size: 12.5px; }
+  .muted { color: var(--sec); font-size: 12.5px; line-height: 1.4; }
+  .pill { display: inline-block; padding: 7px 14px; border-radius: 999px; background: var(--wash); color: var(--text); font-size: 13px; font-weight: 600; border: 1px solid var(--border); margin: 3px 4px 3px 0; }
+  .pill.on { background: var(--btn); color: #fff; border-color: var(--btn); }
+  .cta { width: 100%; padding: 15px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 16px; font-weight: 700; box-shadow: var(--shadow); }
+  .dark .cta { color: #2B2138; }
+  .cta.alt { background: var(--wash); color: var(--text); box-shadow: none; border: 1px solid var(--border); }
+  .cta.sm { padding: 10px 16px; width: auto; font-size: 13.5px; }
+  .moods { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; }
+  .moods button { flex: none; width: 66px; height: 66px; border-radius: 20px; border: 1px solid var(--border); display: grid; place-items: center; }
+  .moods img { width: 44px; height: 44px; object-fit: contain; }
+  .memo { display: flex; gap: 10px; align-items: flex-start; }
+  .memo .ic { width: 38px; height: 38px; border-radius: 14px; background: var(--wash); display: grid; place-items: center; font-size: 19px; flex: none; }
+  .memo b { font-size: 14px; display: block; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--btn); background: var(--wash); padding: 3px 9px; border-radius: 99px; }
+  .dark .tag { color: var(--lilac); }
+  .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .quick button { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 11px 0 9px; font-size: 11.5px; font-weight: 700; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .quick span { font-size: 22px; }
+
+  /* chat */
+  .chatwrap { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+  .msg { max-width: 82%; padding: 11px 14px; border-radius: 20px; font-size: 14px; line-height: 1.4; }
+  .msg.l { background: var(--container); border-bottom-left-radius: 6px; align-self: flex-start; }
+  .msg.u { background: var(--primary); color: #fff; border-bottom-right-radius: 6px; align-self: flex-end; }
+  .dark .msg.u { color: #2B2138; }
+  .recall { align-self: flex-start; font-size: 11.5px; color: var(--sec); display: flex; gap: 6px; align-items: center; margin: 2px 0 -4px 6px; }
+  .composer { flex: none; display: flex; gap: 8px; padding: 8px 14px; align-items: center; }
+  .composer input { flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 12px 16px; font: inherit; font-size: 14px; outline: none; }
+  .composer button { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 18px; }
+  .backbar { display: flex; align-items: center; gap: 10px; padding: 2px 0 10px; }
+  .backbar .iconbtn { color: var(--text); font-size: 24px; background: transparent; }
+  .backbar .tt { flex: 1; font-weight: 700; font-size: 17px; }
+  .minil { width: 38px; height: 38px; border-radius: 50%; background: var(--wash); object-fit: contain; padding: 3px; }
+
+  /* planes */
+  .plan .head { display: flex; gap: 12px; }
+  .plan .em { width: 54px; height: 54px; border-radius: 18px; background: var(--wash); display: grid; place-items: center; font-size: 28px; flex: none; }
+  .plan h4 { margin: 0; font-size: 16px; }
+  .plan .meta { font-size: 12.5px; color: var(--sec); margin-top: 2px; line-height: 1.5; }
+  .plan .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .faces { display: flex; align-items: center; }
+  .faces i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--surface); margin-left: -8px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: #3A2A1E; }
+  .faces i:first-child { margin-left: 0; }
+  .faces span { font-size: 12px; margin-left: 8px; color: var(--sec); font-weight: 600; }
+  .match { color: var(--ok); font-weight: 700; font-size: 12px; }
+  .fab { position: absolute; right: 22px; bottom: 96px; background: var(--btn); color: #fff; border-radius: 999px; padding: 13px 18px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 3; }
+  .field { display: block; margin: 12px 0; }
+  .field span { display: block; font-size: 12.5px; font-weight: 700; color: var(--sec); margin-bottom: 5px; }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 16px; padding: 12px 14px; font: inherit; font-size: 14px; outline: none; }
+  .safe { display: flex; gap: 10px; background: var(--wash); border-radius: 16px; padding: 11px 13px; font-size: 12.5px; line-height: 1.4; margin: 12px 0; }
+
+  /* videos */
+  .thumb { position: relative; height: 150px; border-radius: 18px; background: linear-gradient(135deg, #FFB37B, #FF8A5B 55%, #CC5013); display: grid; place-items: center; overflow: hidden; }
+  .dark .thumb { background: linear-gradient(135deg, #7B5FC9, #5B3FA8); }
+  .thumb .play { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #C24A0A; font-size: 22px; padding-left: 4px; }
+  .thumb .dur { position: absolute; right: 10px; bottom: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 8px; }
+  .thumb .big { position: absolute; left: 12px; top: 8px; font-size: 40px; opacity: .85; }
+  .vrow { display: flex; gap: 12px; align-items: center; }
+  .vrow .mini { width: 92px; height: 62px; border-radius: 14px; background: linear-gradient(135deg, var(--container), var(--wash)); display: grid; place-items: center; font-size: 26px; flex: none; }
+  .vrow b { font-size: 14px; display: block; }
+  .fb { display: flex; gap: 8px; margin-top: 10px; }
+  .fb button { flex: 1; padding: 9px; border-radius: 14px; background: var(--wash); color: var(--text); font-weight: 700; font-size: 13px; border: 1px solid var(--border); }
+  .learn { margin-top: 10px; font-size: 12.5px; color: var(--ok); font-weight: 700; display: none; }
+
+  /* gate / registro */
+  .gate { text-align: center; padding: 26px 18px; }
+  .gate img { width: 96px; }
+  .gate h3 { font-family: DMSerif; font-style: italic; font-weight: 400; font-size: 23px; margin: 8px 0 4px; }
+  .benefit { display: flex; gap: 12px; text-align: left; margin: 12px 0; }
+  .benefit .ic { width: 40px; height: 40px; border-radius: 14px; background: var(--wash); display: grid; place-items: center; font-size: 20px; flex: none; }
+  .benefit b { display: block; font-size: 14px; }
+  .blur { filter: blur(5px); pointer-events: none; opacity: .7; }
+
+  /* memoria */
+  .mem { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--border); }
+  .mem:first-of-type { border-top: 0; }
+  .mem .ic { font-size: 20px; width: 32px; text-align: center; }
+  .mem div { flex: 1; font-size: 14px; }
+  .mem small { display: block; color: var(--sec); font-size: 11.5px; }
+  .mem button { background: transparent; color: var(--sec); font-size: 18px; padding: 4px 8px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sw { width: 46px; height: 27px; border-radius: 99px; background: var(--primary); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; }
+  .toast { position: absolute; left: 20px; right: 20px; bottom: 100px; background: #3A2A1E; color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13px; line-height: 1.35; z-index: 9; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
+  .dark .toast { background: #F8F2E7; color: #2B2138; }
+  .toast.show { opacity: 1; transform: none; }
+  .stat { display: flex; gap: 10px; }
+  .stat div { flex: 1; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 4px; }
+  .stat b { font-size: 20px; display: block; color: var(--primary); }
+  .stat small { color: var(--sec); font-size: 11.5px; }
+  .entry { display: flex; gap: 12px; align-items: center; }
+  .entry img { width: 42px; height: 42px; object-fit: contain; }
+
+  /* crear plan */
+  .steplbl { font-size: 14px; font-weight: 700; margin: 16px 2px 8px; }
+  .types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .types button { aspect-ratio: 1; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: #3A2A1E; border: 2px solid transparent; transition: .15s; }
+  .types button span { font-size: 28px; line-height: 1; }
+  .types button.on { border-color: #C24A0A; transform: scale(1.04); box-shadow: 0 4px 12px rgba(194,74,10,.25); }
+  .dark .types button.on { border-color: #B7AEDC; }
+  .inp { width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 18px; padding: 14px 16px; font: inherit; font-size: 14px; outline: none; }
+  .inp:focus { border-color: var(--primary); }
+  .two { display: flex; gap: 12px; } .two > div { flex: 1; }
+  .two small { display: block; font-size: 12.5px; font-weight: 600; color: var(--sec); margin: 0 4px 4px; }
+  .stepper { display: flex; align-items: center; gap: 14px; }
+  .stepper button { width: 46px; height: 46px; border-radius: 50%; background: var(--container); color: var(--btn); font-size: 24px; font-weight: 700; }
+  .dark .stepper button { color: var(--lilac); }
+  .stepper b { font-size: 24px; min-width: 24px; text-align: center; }
+  .ack { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.4; margin: 18px 2px 14px; cursor: pointer; }
+  .ack i { width: 24px; height: 24px; border: 2px solid var(--sec); border-radius: 7px; flex: none; display: grid; place-items: center; font-style: normal; color: #fff; font-weight: 700; }
+  .ack.on i { background: var(--btn); border-color: var(--btn); }
+  .cta.off { opacity: .45; }
+  .lunahint { display: flex; gap: 10px; align-items: center; background: var(--wash); border-radius: 16px; padding: 10px 12px; font-size: 12.5px; margin-top: 12px; }
+  .lunahint img { width: 34px; height: 34px; object-fit: contain; flex: none; }
+
+  /* actividades */
+  .needs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .needs button { border-radius: 22px; padding: 14px 14px 12px; text-align: left; color: #3A2A1E; display: flex; flex-direction: column; gap: 2px; min-height: 98px; transition: .15s; }
+  .needs button:active { transform: scale(.97); }
+  .needs button span { font-size: 28px; line-height: 1.1; margin-bottom: 4px; }
+  .needs button b { font-size: 14.5px; }
+  .needs button small { font-size: 11.5px; opacity: .75; font-weight: 600; }
+  .needs button.wide { grid-column: span 2; min-height: 0; flex-direction: row; align-items: center; gap: 12px; }
+  .needs button.wide span { margin: 0; }
+  .sug { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); cursor: pointer; }
+  .sug:first-of-type { border-top: 0; }
+  .sug .ic { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; flex: none; color: #3A2A1E; }
+  .sug div { flex: 1; } .sug b { font-size: 14px; display: block; }
+  .sug .why { font-size: 11.5px; color: var(--sec); }
+  .sug .go { color: var(--primary); font-size: 22px; }
+  .badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #D8F0E3; color: #2D6A4F; margin-left: 6px; vertical-align: 1px; }
+  .band { border-radius: 26px; padding: 18px; color: #3A2A1E; margin-bottom: 6px; position: relative; overflow: hidden; }
+  .band .em { font-size: 40px; }
+  .band h3 { font-family: DMSerif; font-style: italic; font-weight: 400; font-size: 26px; margin: 4px 0 2px; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 12px; }
+  .dots i { width: 28px; height: 6px; border-radius: 99px; background: var(--border); }
+  .dots i.on { background: var(--primary); }
+  .faces5 { display: flex; justify-content: space-between; gap: 6px; margin: 12px 0 4px; }
+  .faces5 button { flex: 1; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 8px 0 6px; display: flex; flex-direction: column; align-items: center; font-size: 10.5px; font-weight: 700; color: var(--sec); }
+  .faces5 img { width: 38px; height: 38px; object-fit: contain; }
+  .breath { width: 210px; height: 210px; margin: 18px auto; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--container) 0%, var(--wash) 70%); position: relative; }
+  .breath::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary); opacity: .25; animation: breathe 10s ease-in-out infinite; }
+  .breath img { width: 110px; z-index: 1; animation: breathe2 10s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(.55); } 40%,55% { transform: scale(1); } }
+  @keyframes breathe2 { 0%,100% { transform: scale(.85); } 40%,55% { transform: scale(1.05); } }
+  .phase { text-align: center; font-family: DMSerif; font-style: italic; font-size: 26px; }
+  .cmp { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0; }
+  .cmp div { text-align: center; font-size: 12px; font-weight: 700; color: var(--sec); }
+  .cmp img { width: 58px; height: 58px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .cmp .arrow { font-size: 26px; color: var(--primary); }
+  .works { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 13px; }
+  .works span { width: 118px; font-weight: 600; }
+  .works .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--wash); overflow: hidden; }
+  .works .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--primary)); }
+  .dark .works .bar i { background: linear-gradient(90deg, var(--lilac), #7B5FC9); }
+  .works em { font-style: normal; font-size: 12px; color: var(--sec); width: 34px; text-align: right; }
+
+  /* íconos Material Rounded (los mismos de la app) e ilustraciones propias */
+  .ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; vertical-align: middle; font-variation-settings: "FILL" 1, "wght" 500, "opsz" 24; -webkit-font-smoothing: antialiased; }
+  .ms.s { font-size: 17px; } .ms.xs { font-size: 13px; }
+  .ms.navi { font-size: 23px; font-variation-settings: "FILL" 0, "wght" 500; }
+  .nav button.on .ms.navi { font-variation-settings: "FILL" 1, "wght" 500; }
+  .ms.lil { color: #8B7FD0; }
+  .ms.go { color: var(--primary); font-size: 22px; }
+  .ms.arrow { color: var(--primary); font-size: 30px; }
+  .kwbox { display: inline-flex; flex: none; } .kwbox svg { width: 100%; height: 100%; overflow: visible; }
+  .li { display: flex; align-items: center; gap: 8px; } .li .ms { color: var(--primary); }
+  .safe .ms { color: var(--btn); } .dark .safe .ms { color: var(--lilac); }
+  .tag .ms { margin-right: 1px; }
+  .ack i .ms { opacity: 0; } .ack.on i .ms { opacity: 1; }
+  .fab .ms, .cta .ms { vertical-align: -3px; }
+  .backbar .iconbtn .ms { font-size: 21px; }
+  .mem .ic .ms { color: var(--primary); }
+  .thumb .kwbox { filter: drop-shadow(0 6px 8px rgba(0,0,0,.12)); }
+  .thumb .play { position: absolute; left: 12px; bottom: 10px; width: 40px; height: 40px; padding: 0; font-size: 0; }
+  .thumb .play .ms { font-size: 26px; color: #C24A0A; }
+  .em .kwbox, .sug .ic .kwbox, .memo .ic .kwbox, .benefit .ic .kwbox { margin: auto; }
+  .works span { display: flex; align-items: center; gap: 6px; }
+  .band .kwbox { margin-bottom: 2px; }
+  .types button { gap: 3px; }
+  .needs button .kwbox { margin-bottom: 4px; }
+  .needs button.wide .kwbox { margin: 0; }
+
+  /* sonidos y música */
+  .mix { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .mix:first-of-type { border-top: 0; }
+  .mix .ic { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; flex: none; transition: .2s; }
+  .mix.off .ic { filter: grayscale(.85); opacity: .55; }
+  .mix div.c { flex: 1; } .mix b { font-size: 14px; display: flex; justify-content: space-between; }
+  .mix b em { font-style: normal; font-weight: 600; color: var(--sec); font-size: 12px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: var(--wash); outline: none; margin-top: 8px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer; }
+  .bigplay { width: 66px; height: 66px; border-radius: 50%; background: var(--btn); color: #fff; display: grid; place-items: center; margin: 0 auto; box-shadow: var(--shadow); }
+  .bigplay .ms { font-size: 38px; }
+  .timers { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .cover { border-radius: 18px; display: grid; place-items: center; flex: none; position: relative; }
+  .cover .sp { position: absolute; right: 6px; bottom: 6px; width: 16px; height: 16px; border-radius: 50%; background: #1DB954; }
+  .pl { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .pl:first-of-type { border-top: 0; }
+  .pl div.c { flex: 1; } .pl b { font-size: 14px; display: block; } .pl .why { font-size: 11.5px; color: var(--sec); }
+  .pl button { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; flex: none; }
+  .spbtn { width: 100%; padding: 14px; border-radius: 999px; background: #191414; color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .spbtn i { width: 22px; height: 22px; border-radius: 50%; background: #1DB954; display: inline-block; }
+  .mini { flex: none; margin: 0 12px 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 7px 8px 7px 7px; display: none; align-items: center; gap: 10px; box-shadow: var(--shadow); cursor: pointer; }
+  .mini.show { display: flex; }
+  .mini .c { flex: 1; min-width: 0; } .mini b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini small { font-size: 11px; color: var(--sec); display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .mini small i { width: 8px; height: 8px; border-radius: 50%; background: #1DB954; display: inline-block; }
+  .mini button { background: transparent; color: var(--text); width: 34px; height: 34px; display: grid; place-items: center; }
+  .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; margin-left: 4px; }
+  .eq b { width: 3px; background: var(--primary); border-radius: 2px; animation: eq 1s ease-in-out infinite; display: inline-block !important; }
+  .eq b:nth-child(2) { animation-delay: .2s; } .eq b:nth-child(3) { animation-delay: .4s; }
+  @keyframes eq { 0%,100% { height: 4px; } 50% { height: 12px; } }
+
+  /* voz */
+  .composer .mic { background: var(--wash); color: var(--btn); border: 1px solid var(--border); }
+  .dark .composer .mic { color: var(--lilac); }
+  .composer.listening .mic { background: #E5533D; color: #fff; border-color: #E5533D; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(229,83,61,.45); } 70% { box-shadow: 0 0 0 12px rgba(229,83,61,0); } 100% { box-shadow: 0 0 0 0 rgba(229,83,61,0); } }
+  .listenbar { display: none; align-items: center; gap: 8px; padding: 0 18px 4px; font-size: 12px; font-weight: 700; color: #E5533D; }
+  .listenbar.show { display: flex; }
+  .wave { display: inline-flex; gap: 3px; align-items: center; height: 16px; }
+  .wave i { width: 3px; border-radius: 2px; background: #E5533D; animation: eq 0.9s ease-in-out infinite; }
+  .wave i:nth-child(2) { animation-delay: .15s; } .wave i:nth-child(3) { animation-delay: .3s; } .wave i:nth-child(4) { animation-delay: .45s; } .wave i:nth-child(5) { animation-delay: .6s; }
+  .msg .spk { background: transparent; color: var(--sec); margin-left: 6px; vertical-align: -5px; padding: 0; }
+  .msg .spk .ms { font-size: 18px; }
+  .voicewrap { text-align: center; padding-top: 6px; }
+  .vluna { position: relative; width: 210px; height: 210px; margin: 10px auto 6px; display: grid; place-items: center; }
+  .vluna::before, .vluna::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; background: var(--container); opacity: .7; }
+  .vluna.on::before { animation: ring 1.6s ease-out infinite; } .vluna.on::after { animation: ring 1.6s ease-out .8s infinite; }
+  @keyframes ring { from { transform: scale(.8); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
+  .vluna img { width: 150px; z-index: 1; animation: bob 3.2s ease-in-out infinite; }
+  .vstate { font-family: DMSerif; font-style: italic; font-size: 24px; margin: 4px 0; }
+  .vtext { min-height: 48px; font-size: 15px; line-height: 1.45; margin: 8px 6px; }
+  .vtext.l { background: var(--container); border-radius: 18px; padding: 12px 14px; text-align: left; }
+  .bigmic { width: 78px; height: 78px; border-radius: 50%; background: var(--btn); color: #fff; display: grid; place-items: center; margin: 14px auto 6px; box-shadow: var(--shadow); }
+  .bigmic .ms { font-size: 40px; } .bigmic.on { background: #E5533D; animation: pulse 1.2s infinite; }
+  /* onboarding */
+  .obq { display: flex; flex-direction: column; gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2px; margin: 4px 0 8px; }
+  .pill.sel { background: var(--btn); color: #fff; border-color: var(--btn); }
+  .obstep { display: flex; gap: 5px; justify-content: center; margin: 0 0 12px; }
+  .obstep i { width: 22px; height: 5px; border-radius: 99px; background: var(--border); } .obstep i.on { background: var(--primary); }
+  /* notificación */
+  .lock { position: absolute; inset: 0; background: linear-gradient(170deg, #FFB37B 0%, #CC5013 55%, #5B3FA8 100%); color: #fff; padding: 46px 14px 20px; display: flex; flex-direction: column; overflow-y: auto; z-index: 5; }
+  .lock .clock { text-align: center; font-size: 74px; font-weight: 300; line-height: 1; letter-spacing: -2px; }
+  .lock .date { text-align: center; font-size: 15px; font-weight: 600; opacity: .9; margin-bottom: 22px; }
+  .notif { background: rgba(255,250,245,.94); color: #3A2A1E; border-radius: 22px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .notif .hd { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #8C6A52; font-weight: 700; }
+  .notif .hd img { width: 22px; height: 22px; border-radius: 7px; background: #FFE9D6; padding: 2px; }
+  .notif .hd span { margin-left: auto; font-weight: 600; }
+  .notif b { display: block; font-size: 14.5px; margin-top: 6px; } .notif p { margin: 2px 0 0; font-size: 13px; color: #6B5444; }
+  .nacts { display: flex; gap: 6px; margin-top: 10px; }
+  .nacts button { flex: 1; background: #FFE9D6; border-radius: 14px; padding: 6px 0 4px; display: flex; flex-direction: column; align-items: center; font-size: 10.5px; font-weight: 700; color: #3A2A1E; }
+  .nacts img { width: 30px; height: 30px; object-fit: contain; }
+  .widget { background: rgba(255,250,245,.25); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); border-radius: 22px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .widget img.l { width: 40px; } .widget b, .widget div { white-space: nowrap; } .widget .fs { display: flex; gap: 4px; margin-left: auto; }
+  .widget .fs button { background: rgba(255,255,255,.85); border-radius: 11px; width: 31px; height: 31px; display: grid; place-items: center; }
+  .widget .fs img { width: 26px; height: 26px; object-fit: contain; }
+  .lockhint { text-align: center; font-size: 12px; opacity: .85; margin-top: auto; padding-top: 14px; }
+  /* ayuda */
+  .helpbtn { display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; background: #FDE3E0; color: #B3261E; font-weight: 700; font-size: 12.5px; }
+  .helpbtn .ms { font-size: 18px; }
+  .dark .helpbtn { background: #5A3442; color: #FFB4AB; }
+  .hband { background: var(--lilac-tint); border-radius: 26px; padding: 18px; text-align: center; color: #3A2A1E; }
+  .hband img { width: 86px; }
+  .hband h3 { font-family: DMSerif; font-style: italic; font-weight: 400; font-size: 25px; margin: 6px 0 4px; }
+  .hopt { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); margin: 10px 0; cursor: pointer; box-shadow: var(--shadow); }
+  .hopt .hic { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; flex: none; }
+  .hopt .hic .ms { font-size: 26px; }
+  .hopt div.c { flex: 1; } .hopt b { font-size: 14.5px; display: block; } .hopt small { font-size: 12px; color: var(--sec); }
+  .hopt.call { background: #B3261E; border-color: #B3261E; color: #fff; } .hopt.call small { color: #FFD9D4; } .hopt.call .hic { background: rgba(255,255,255,.18); }
+  .crisis { align-self: stretch; background: var(--lilac-tint); color: #3A2A1E; border-radius: 18px; padding: 12px 14px; font-size: 13.5px; line-height: 1.45; }
+  .crisis button { margin-top: 8px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { display: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h1>Luna</h1>
+    <div style="font-size:13px;font-weight:700;color:#8C6A52;margin:-2px 0 8px">tu compañera que te recuerda</div>
+    <p class="sub">Propuesta: Luna como compañera que te recuerda y aprende qué te funciona, con actividades según lo que necesitas y planes con gente afín. Todo es clicable.</p>
+
+    <div class="lbl">Tu cuenta</div>
+    <div class="switch">
+      <button id="bGuest">Invitado</button>
+      <button id="bUser" class="on">Registrado</button>
+    </div>
+    <div class="lbl">Tema</div>
+    <div class="switch">
+      <button id="bLight" class="on">Claro</button>
+      <button id="bDark">Oscuro</button>
+    </div>
+
+    <div class="lbl">Pantallas</div>
+    <div id="side"></div>
+    <div class="note" id="note"></div>
+  </aside>
+
+  <main>
+    <div class="phone">
+      <div class="device" id="device">
+        <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+        <div class="body" id="body"></div>
+        <div class="listenbar" id="listenbar"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>Te escucho… toca el micrófono para terminar</div>
+        <div class="composer" id="composer" style="display:none">
+          <input id="cin" placeholder="Escribe o toca el micrófono…" />
+          <button id="cmic" class="mic" title="Hablar"><span class="ms">mic</span></button>
+          <button id="csend"><span class="ms">send</span></button>
+        </div>
+        <div class="mini" id="mini"></div>
+        <div class="nav" id="nav"></div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const IMG = "../frontend/assets/";
+const LUNA = `${IMG}images/luna_splash.png`;
+const luna = `<img class="luna" src="${LUNA}" alt="Luna">`;
+
+/* ── Íconos de interfaz: Material Symbols Rounded (los mismos Icons.*_rounded del código Flutter) ── */
+const mi = (n, x = "") => `<span class="ms ${x}">${n}</span>`;
+
+/* ── Ilustraciones propias, dibujadas con el estilo de assets/illustrations:
+      formas pastel redondeadas, contorno fino café, mejillas rosadas y caritas kawaii ── */
+const O = "#4A3A30", SW = 2.2;
+const st_ = (f) => `fill="${f}" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
+function face(cx, cy, k = 1, t = "smile") {
+  const e = 6.5 * k, out = [];
+  for (const s of [-1, 1]) {
+    const x = cx + s * e;
+    if (t === "smile") out.push(`<circle cx="${x}" cy="${cy}" r="${1.9 * k}" fill="${O}"/>`);
+    else if (t === "laugh") out.push(`<path d="M${x - 2.8 * k} ${cy + 1.4 * k} L${x} ${cy - 1.6 * k} L${x + 2.8 * k} ${cy + 1.4 * k}" fill="none" stroke="${O}" stroke-width="${1.9 * k}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    else out.push(`<path d="M${x - 3 * k} ${cy - .5 * k} q${3 * k} ${3.2 * k} ${6 * k} 0" fill="none" stroke="${O}" stroke-width="${1.8 * k}" stroke-linecap="round"/>`);
+    out.push(`<ellipse cx="${cx + s * (e + 3.6 * k)}" cy="${cy + 3.4 * k}" rx="${2.9 * k}" ry="${1.7 * k}" fill="#F48C8C" opacity=".55"/>`);
+  }
+  if (t === "laugh") out.push(`<path d="M${cx - 4 * k} ${cy + 3 * k} h${8 * k} q0 ${6 * k} -${4 * k} ${6 * k} q-${4 * k} 0 -${4 * k} -${6 * k}z" fill="#8C3B22"/><path d="M${cx - 2.2 * k} ${cy + 7.4 * k} q${2.2 * k} -${2 * k} ${4.4 * k} 0" fill="#F48C8C"/>`);
+  else if (t === "sleep") out.push(`<ellipse cx="${cx}" cy="${cy + 4.6 * k}" rx="${1.4 * k}" ry="${1.1 * k}" fill="${O}"/>`);
+  else out.push(`<path d="M${cx - 2.4 * k} ${cy + 3.4 * k} q${2.4 * k} ${2.6 * k} ${4.8 * k} 0" fill="none" stroke="${O}" stroke-width="${1.7 * k}" stroke-linecap="round"/>`);
+  return out.join("");
+}
+const spark = (x, y, r, f = "#F5B83D") => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${f}"/>`;
+const svg = (b) => `<svg class="kw" viewBox="0 0 64 64">${b}</svg>`;
+const cloudP = "M18 48h28a10 10 0 0 0 1-20a14 14 0 0 0-26-4a11 11 0 0 0-3 24z";
+const K = {
+  calm: () => svg(`<path d="M5 30h7M3 37h6" stroke="${O}" stroke-width="1.8" stroke-linecap="round" opacity=".45"/><path d="${cloudP}" ${st_("#FFFFFF")}/>${face(33, 37, .95, "closed")}`),
+  laugh: () => svg(`${spark(53, 12, 5)}${spark(10, 15, 4)}${spark(55, 48, 3)}<circle cx="32" cy="35" r="20" ${st_("#FFD66B")}/>${face(32, 32, 1.1, "laugh")}`),
+  puzzle: () => svg(`<path d="M13 22H23A5.5 5.5 0 1 1 34 22H44V32A5.5 5.5 0 1 1 44 43V53H13Z" ${st_("#C9BFF0")}/>${face(28, 38, .9)}`),
+  moon: () => svg(`${spark(52, 40, 3.5)}${spark(14, 12, 3)}<path d="M44 8A23 23 0 1 0 56 46A19 19 0 1 1 44 8Z" ${st_("#FFE6A7")}/>${face(25, 37, .85, "closed")}<path d="M46 13h6l-6 6h6" fill="none" stroke="${O}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`),
+  focus: () => svg(`<circle cx="32" cy="37" r="17" ${st_("#A8DDB5")}/><path d="M13 36A19 19 0 0 1 51 36" fill="none" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/><rect x="8" y="31" width="9" height="14" rx="4.5" ${st_("#FF9E78")}/><rect x="47" y="31" width="9" height="14" rx="4.5" ${st_("#FF9E78")}/>${face(32, 39, .85, "closed")}`),
+  bolt: () => svg(`${spark(53, 50, 3.5)}<path d="M37 5L13 36H29L25 59L51 25H35Z" ${st_("#F6B3CB")}/>${face(31, 32, .7)}`),
+  together: () => svg(`<path d="M32 19c-3-5-10-2-7 4l7 6 7-6c3-6-4-9-7-4z" ${st_("#F49A9A")}/><circle cx="22" cy="42" r="13" ${st_("#FFC9A8")}/><circle cx="43" cy="42" r="13" ${st_("#C9BFF0")}/>${face(22, 42, .7)}${face(43, 42, .7, "closed")}`),
+  popcorn: () => svg(`<circle cx="20" cy="24" r="6.5" ${st_("#FFF3D1")}/><circle cx="44" cy="24" r="6.5" ${st_("#FFF3D1")}/><circle cx="27" cy="19" r="7" ${st_("#FFF3D1")}/><circle cx="37" cy="19" r="7" ${st_("#FFF3D1")}/><circle cx="32" cy="13" r="5.5" ${st_("#FFF3D1")}/><path d="M16 26H48L43 58H21Z" fill="#FFFFFF"/><path d="M23 27l2 30M32 27v30M41 27l-2 30" stroke="#FF8A7A" stroke-width="4.5"/><path d="M16 26H48L43 58H21Z" fill="none" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/><rect x="24" y="36" width="16" height="13" rx="6" fill="#FFFFFF"/>${face(32, 41, .62)}`),
+  mask: () => svg(`<path d="M10 54c3 0 6-2 6-5M54 54c-3 0-6-2-6-5" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14Q32 7 52 14Q53 44 32 54Q11 44 12 14Z" ${st_("#F7B6CF")}/>${face(32, 29, 1, "laugh")}`),
+  book: () => svg(`<path d="M6 17V53Q19 50 32 56Q45 50 58 53V17" ${st_("#8FB5E3")}/><path d="M32 18Q21 12 9 14V48Q21 46 32 52Z" ${st_("#FFFFFF")}/><path d="M32 18Q43 12 55 14V48Q43 46 32 52Z" ${st_("#EAF2FB")}/><path d="M38 25h11M38 31h11M38 37h8" stroke="#8FB5E3" stroke-width="2" stroke-linecap="round"/>${face(20, 31, .7)}`),
+  mountain: () => svg(`<circle cx="47" cy="17" r="7.5" ${st_("#FFD66B")}/><path d="M5 55L25 21L35 35L42 27L59 55Z" ${st_("#9ED7A0")}/><path d="M20 30L25 21L30 28L27 31L24 28Z" fill="#FFFFFF"/>${face(27, 43, .8, "closed")}`),
+  pizza: () => svg(`<path d="M9 15Q32 5 55 15L32 59Z" ${st_("#FFD98A")}/><path d="M9 15Q32 5 55 15L52 21Q32 12 12 21Z" ${st_("#E9A55B")}/><circle cx="23" cy="29" r="3.6" fill="#F08A7A"/><circle cx="42" cy="28" r="3.2" fill="#F08A7A"/><circle cx="33" cy="47" r="2.6" fill="#F08A7A"/>${face(32, 36, .62)}`),
+  note: () => svg(`${spark(54, 14, 4, "#C9BFF0")}<path d="M27 46V15L49 10V39" fill="none" stroke="${O}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 15L49 10V17L27 22Z" fill="${O}"/><ellipse cx="21" cy="46" rx="8.5" ry="7" ${st_("#C9BFF0")}/><ellipse cx="43" cy="40" rx="8.5" ry="7" ${st_("#C9BFF0")}/>${face(21, 45, .5)}${face(43, 39, .5, "closed")}`),
+  ball: () => svg(`<circle cx="32" cy="33" r="21" ${st_("#B5E8D2")}/><path d="M14 23Q32 30 50 23M14 43Q32 36 50 43" fill="none" stroke="${O}" stroke-width="1.6" opacity=".35"/>${face(32, 33, .85)}`),
+  dice: () => svg(`<rect x="12" y="13" width="40" height="40" rx="11" ${st_("#FFF6E6")}/><circle cx="21" cy="22" r="2.8" fill="#F0907A"/><circle cx="43" cy="22" r="2.8" fill="#F0907A"/><circle cx="21" cy="44" r="2.8" fill="#F0907A"/><circle cx="43" cy="44" r="2.8" fill="#F0907A"/>${face(32, 32, .72)}`),
+  cup: () => svg(`<path d="M24 8q-3 4 0 8M32 6q-3 5 0 10M40 8q-3 4 0 8" fill="none" stroke="${O}" stroke-width="1.7" stroke-linecap="round" opacity=".45"/><path d="M45 28h4a6 6 0 0 1 0 12h-4" fill="none" stroke="${O}" stroke-width="${SW}"/><path d="M14 22H46V38A16 16 0 0 1 14 38Z" ${st_("#FFD9BB")}/>${face(30, 34, .78, "closed")}`),
+  rain: () => svg(`<path d="${cloudP}" transform="translate(0 -8)" ${st_("#DCE8F7")}/><path d="M22 47l-3 7M33 47l-3 7M44 47l-3 7" stroke="#7FA8D9" stroke-width="2.6" stroke-linecap="round"/>${face(33, 29, .85, "closed")}`),
+  wave: () => svg(`${spark(50, 14, 4)}<path d="M5 40q7-10 15 0t15 0t15 0t9-3V56H5Z" ${st_("#BFD8F2")}/>${face(30, 47, .75, "closed")}`),
+  letter: () => svg(`<rect x="10" y="16" width="44" height="34" rx="8" ${st_("#FFFFFF")}/><path d="M12 19l20 15 20-15" fill="none" stroke="${O}" stroke-width="${SW}" stroke-linejoin="round"/><path d="M32 44c-2-3-6-1-4 2l4 3 4-3c2-3-2-5-4-2z" fill="#F49A9A"/>`),
+  stretch: () => svg(`<path d="M20 30L10 14M44 30L54 14" stroke="${O}" stroke-width="${SW + .6}" stroke-linecap="round"/><circle cx="32" cy="40" r="16" ${st_("#F6B3CB")}/>${face(32, 39, .85, "laugh")}`),
+  dog: () => svg(`<ellipse cx="15" cy="30" rx="7" ry="12" transform="rotate(20 15 30)" ${st_("#C8925F")}/><ellipse cx="49" cy="30" rx="7" ry="12" transform="rotate(-20 49 30)" ${st_("#C8925F")}/><circle cx="32" cy="36" r="18" ${st_("#E8C39E")}/><ellipse cx="32" cy="41" rx="3" ry="2.2" fill="${O}"/>${face(32, 34, .85)}`),
+  alien: () => svg(`<path d="M24 20L19 9M40 20L45 9" stroke="${O}" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="9" r="3" ${st_("#FFD66B")}/><circle cx="45" cy="9" r="3" ${st_("#FFD66B")}/><circle cx="32" cy="37" r="19" ${st_("#B8E6A8")}/>${face(32, 35, 1)}`),
+  fire: () => svg(`<path d="M14 54l36-8M14 46l36 8" stroke="#A0704A" stroke-width="5" stroke-linecap="round"/><path d="M32 6c4 9 14 13 14 26a14 14 0 0 1-28 0c0-7 4-10 6-14c1 5 3 7 5 7c-2-7 0-13 3-19z" ${st_("#FFB37B")}/><path d="M32 26c3 5 7 7 7 12a7 7 0 0 1-14 0c0-4 4-7 7-12z" fill="#FFD66B"/>${face(32, 37, .6, "closed")}`),
+  tree: () => svg(`<rect x="28" y="40" width="8" height="16" rx="3" ${st_("#C8925F")}/><circle cx="32" cy="27" r="18" ${st_("#9ED7A0")}/><circle cx="20" cy="18" r="2.4" fill="#F49A9A"/><circle cx="45" cy="22" r="2.4" fill="#F49A9A"/>${face(32, 29, .85, "closed")}`),
+  wind: () => svg(`<path d="M6 24h30a7 7 0 1 0-7-7M6 34h42a7 7 0 1 1-7 7M10 44h18" fill="none" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="16" r="9" ${st_("#D9D4ED")}/>${face(50, 16, .45, "closed")}`),
+  chat: () => svg(`<path d="M10 14h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H28l-10 9v-9h-8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" ${st_("#FFD9BB")}/>${face(32, 29, .85)}`),
+};
+const kw = (k, size = 46) => `<span class="kwbox" style="width:${size}px;height:${size}px">${K[k]()}</span>`;
+
+/* ── Estado ── */
+const st = { ob: 0, obName: "", obSel: { 1: [], 2: [], 3: [] }, vstate: 0, spotify: false, playing: null, paused: false, mixOn: false, timer: 30, mix: { rain: 70, wave: 0, fire: 30, tree: 0, wind: 0 }, need: 0, vid: 0, ses: 0, before: null, after: null, screen: "inicio", guest: false, dark: false, stack: [], joined: {}, memos: [
+  { ic: "school", t: "Examen de cálculo el jueves", s: "Próximo · Luna te preguntará cómo te fue" },
+  { ic: "movie", t: "Te gusta la ciencia ficción", s: "Gusto · lo mencionaste 3 veces" },
+  { ic: "headphones", t: "Estudias mejor con música lo-fi", s: "Hábito · hace 5 días" },
+  { ic: "sentiment_stressed", t: "Te estresa exponer en clase", s: "Preocupación · hace 2 semanas" },
+  { ic: "pets", t: "Tu perro se llama Toby", s: "Personas y mascotas" },
+]};
+
+const NAV = [
+  { id: "inicio", l: "Luna", i: "home" },
+  { id: "planes", l: "Planes", i: "groups", lock: true },
+  { id: "actividades", l: "Actividades", i: "spa" },
+  { id: "diario", l: "Diario", i: "menu_book" },
+  { id: "perfil", l: "Perfil", i: "person" },
+];
+const SIDE = [
+  ["onboarding", "Conocer a Luna", "Primer uso conversacional", "En vez de pantallas de bienvenida, <b>Luna se presenta y te hace 4 preguntas</b> (cómo te llamo, qué te estresa, qué te gusta, a qué hora te escribo). Con eso siembra sus primeros recuerdos desde el día uno y pide el permiso de notificaciones explicando para qué."],
+  ["inicio", "Inicio con Luna", "Luna al centro, te recuerda y pregunta", "Hoy el inicio es solo un selector de emoción. <b>Ahora Luna es la protagonista</b>: tiene un vínculo que crece y te hace seguimiento de lo que le contaste (el examen). Es la razón para abrir la app cada día."],
+  ["notif", "Luna te escribe primero", "Notificación de seguimiento", "Sin esto la memoria pierde la mitad de su valor. <b>Luna pregunta por lo que le contaste</b> (el examen) y puedes responder con una carita sin abrir la app. Máximo 1 al día y horas de silencio. El widget permite un registro de 10 segundos."],
+  ["chat", "Chat con memoria y voz", "Escribe o háblale", "Hoy cada chat empieza de cero. Aquí Luna <b>usa recuerdos guardados</b> y los muestra (“Recordé…”). Nuevo: <b>toca el micrófono y habla</b>, el texto se escribe solo y puedes corregirlo antes de enviar; el botón de altavoz hace que Luna lea su respuesta en voz alta. Si escribes algo de riesgo (p. ej. “no quiero vivir”), Luna muestra ayuda."],
+  ["voz", "Modo voz", "Hablar con Luna sin escribir", "Para cuando estás acostado, caminando o no tienes ganas de escribir: <b>hablas y Luna responde en voz alta</b>. En Flutter: <code>speech_to_text</code> + <code>flutter_tts</code>, usando el reconocimiento del propio teléfono (sin API de pago)."],
+  ["memoria", "Lo que Luna recuerda", "Ver, editar y borrar", "Son datos emocionales: la persona <b>controla qué sabe Luna</b>, puede borrar recuerdos, apagar el aprendizaje u olvidar todo."],
+  ["planes", "Planes", "Salir con gente afín", "Idea del profesor: “voy a ver tal película, ¿quién se anima?”. <b>Solo con cuenta</b>, en lugares públicos, con reportar y bloquear. Luna sugiere planes según tus gustos."],
+  ["plan", "Detalle de un plan", "Me apunto + chat grupal", "Lugar público, cupo y chat grupal (no mensajes privados) para reducir riesgos."],
+  ["crear", "Crear un plan", "Tipos ilustrados y pasos", "Cuadrícula de tipos con ilustraciones propias, pasos numerados, contador de cupos y casilla de seguridad obligatoria."],
+  ["actividades", "Actividades", "Según lo que necesitas", "Reemplaza a “Videos”. Se organiza por <b>lo que necesitas ahora</b> (calmarte, reírte, dormir…). Arriba, Luna sugiere 3 cosas según la hora, tu ánimo y lo que sabe de ti. Respirar, dibujar y sudoku, hoy escondidos, se encuentran aquí."],
+  ["necesidad", "Una necesidad", "Ej.: Calmarme", "Cada necesidad agrupa actividades cortas con su duración. Las que ya te ayudaron llevan la etiqueta “te funciona”."],
+  ["sesion", "Respirar (antes/después)", "Luna aprende qué te sirve", "Antes y después de cada actividad, una carita rápida (las mismas ilustraciones de ánimo de la app). Así Luna <b>aprende qué te funciona de verdad</b>."],
+  ["reir", "Dosis de risa", "3 videos, no scroll infinito", "Los videos son una <b>dosis corta</b> y al final Luna pregunta si te ayudó. Evita el scroll infinito, que no ayuda con el estrés."],
+  ["sonidos", "Sonidos relajantes", "Mezclador propio, sin internet", "Sonidos propios (lluvia, olas, fogata, bosque, viento) con licencia libre. <b>Se mezclan con barras de volumen</b>, tienen temporizador para dormir y funcionan sin internet ni cuenta."],
+  ["musica", "Música con Spotify", "Luna elige según tu momento", "Conectas Spotify una vez. <b>Luna sugiere música según cómo estás y lo que sabe de ti</b> (estudias con lo-fi), suena en tu Spotify y la controlas desde el mini reproductor de la app. Luego el antes/después le enseña qué música te ayuda. En la demo: máx. 5 cuentas Premium registradas."],
+  ["ayuda", "Ayuda en crisis", "Siempre a un toque", "Botón <b>Ayuda</b> visible en Inicio, en el chat y en Perfil. Llamar a una línea de ayuda, a tu persona de confianza, respirar juntos o volver al presente. El backend ya detecta mensajes de crisis; esto es la parte visible. <b>Verificar los números antes de publicar.</b>"],
+  ["registro", "Crear cuenta", "Lo que se desbloquea", "Invitado explora y respira. Con cuenta se desbloquean la memoria de Luna, los planes y las sugerencias personalizadas, y hay un <b>id de usuario</b> para contar y para interactuar."],
+  ["diario", "Diario", "Ahora con “lo que te funciona”", "Se conserva el diario actual y se añade lo que te funciona según tus antes/después."],
+  ["perfil", "Perfil", "Cuenta, idioma y privacidad", "Misma pantalla de hoy más accesos a lo que Luna recuerda."],
+];
+const FACES = [["sad", "Muy mal"], ["anxious", "Tenso"], ["neutral", "Normal"], ["calm", "Tranquilo"], ["happy", "Bien"]];
+const NEEDS = [
+  ["Calmarme", "calm", "Respirar · sonidos", "#FFD9BB", "Tienes el examen mañana. Empecemos por bajar el ritmo.",
+    [["calm", "Respiración 4-7-8", "3 min", "sesion", "te funciona"], ["rain", "Mezcla de lluvia y fogata", "Sonidos", "sonidos"], ["stretch", "Escaneo corporal guiado", "5 min", "toast:Audio guiado por Luna"], ["letter", "Suelta lo que te preocupa", "2 min", "chat"]]],
+  ["Reírme", "laugh", "Dosis de risa", "#FFE6A7", "Un ratito de risa también descansa la mente.",
+    [["laugh", "Dosis de risa: 3 videos", "8 min", "reir", "te funciona"], ["dog", "Animales haciendo cosas raras", "4 min", "reir"], ["mask", "Stand-up corto", "6 min", "reir"]]],
+  ["Distraerme", "puzzle", "Sudoku · dibujo", "#D9D4ED", "A veces solo hay que mover la cabeza a otro lado.",
+    [["puzzle", "Sudoku", "10 min", "toast:Sudoku (ya existe en la app)"], ["letter", "Dibujo libre", "5 min", "toast:Lienzo (ya existe en la app)"], ["chat", "Juego de palabras con Luna", "3 min", "chat"]]],
+  ["Dormir", "moon", "Sonidos · historias", "#BFD8F2", "Para que llegues descansado a tu examen.",
+    [["note", "Piano suave para dormir", "Spotify · se apaga sola", "musica"], ["moon", "Historia de Luna para dormir", "12 min", "toast:Historia narrada"], ["wave", "Sonidos para dormir", "Temporizador", "sonidos"], ["calm", "Respiración lenta", "3 min", "sesion"]]],
+  ["Concentrarme", "focus", "Lo-fi · Spotify", "#CDE8B8", "Sé que estudias mejor con lo-fi.",
+    [["focus", "Lo-fi para estudiar", "Spotify · 25 min", "musica", "te funciona"], ["note", "Tu música con Luna", "Spotify", "musica"], ["book", "Estudiar con alguien", "Planes", "planes"]]],
+  ["Soltar energía", "bolt", "Moverte · estirar", "#F6C6DA", "Moverte un poco libera tensión.",
+    [["stretch", "Estiramientos", "5 min", "toast:Rutina guiada"], ["dog", "Caminata corta con Toby", "15 min", "toast:Luna te acompaña con audio"]]],
+];
+const PTYPES = [
+  ["Cine", "popcorn", "#FFD9BB", "Ej.: ir a ver una película", "Ej.: cine del centro comercial", "A ti te gusta la ciencia ficción, ¿y si propones una de esas?"],
+  ["Teatro", "mask", "#F6C6DA", "Ej.: ver una obra de teatro", "Ej.: Teatro Municipal", "Las obras en grupo son un buen plan para soltarte."],
+  ["Estudio", "book", "#BFD8F2", "Ej.: estudiar cálculo juntos", "Ej.: biblioteca central", "Estudiar acompañado baja el estrés antes del examen."],
+  ["Aire libre", "mountain", "#CDE8B8", "Ej.: caminata al atardecer", "Ej.: parque principal", "Salir a caminar te ayuda a despejar la mente."],
+  ["Comida", "pizza", "#FFE6A7", "Ej.: probar una pizzería nueva", "Ej.: plaza de comidas", "Comer en grupo es de lo más fácil para empezar."],
+  ["Música", "note", "#D9D4ED", "Ej.: ir a un concierto", "Ej.: auditorio del campus", "Te gusta el lo-fi, ¿una sesión tranquila?"],
+  ["Deportes", "ball", "#B5E8D2", "Ej.: partido de fútbol 5", "Ej.: cancha del parque", "Moverte libera tensión, ¡buena idea!"],
+  ["Juegos", "dice", "#FFE0B5", "Ej.: tarde de juegos de mesa", "Ej.: Café Dado", "Los juegos de mesa rompen el hielo."],
+];
+const GATED = ["planes", "memoria", "plan", "crear"];
+const FULL = ["onboarding", "notif"];
+const tabOf = s => ({ voz: "inicio", ayuda: "inicio", chat: "inicio", memoria: "perfil", plan: "planes", crear: "planes", registro: "perfil", necesidad: "actividades", sesion: "actividades", reir: "actividades", sonidos: "actividades", musica: "actividades" }[s] || s);
+
+const person = (c, t) => `<i style="background:${c}">${t}</i>`;
+const faces = (extra) => `<div class="faces">${person("#FFD9BB", "M")}${person("#D9D4ED", "A")}${person("#FFE6A7", "J")}${person("#B7AEDC", "S")}<span>${extra}</span></div>`;
+const lunaSays = (txt, tag = "Luna") => `<div class="card"><div class="memo"><img class="minil" src="${LUNA}"><div><span class="tag">${mi("auto_awesome", "s")} ${tag}</span><div style="margin-top:5px;font-size:13.5px">${txt}</div></div></div></div>`;
+const gate = (txt) => `
+  <div class="card gate"><img src="${LUNA}">
+    <h3>Esto es para cuentas</h3>
+    <p class="muted">${txt}</p>
+    <div style="height:10px"></div>
+    <button class="cta" data-go="registro">Crear cuenta gratis</button>
+    <div style="height:8px"></div>
+    <button class="cta alt" data-go="inicio">Seguir como invitado</button>
+  </div>`;
+const title = (t, right = "") => `<div class="top"><div class="serif" style="font-size:27px;color:var(--title)">${t}</div>${right}</div>`;
+const back = (t, right = "") => `<div class="backbar"><button class="iconbtn" data-back>${mi("arrow_back_ios_new")}</button><div class="tt">${t}</div>${right}</div>`;
+const lmsg = (t) => `<div class="msg l">${t}<button class="spk" data-speak title="Escuchar">${mi("volume_up")}</button></div>`;
+const sug = (k, bg, name, why, attr) => `<div class="sug" ${attr}><div class="ic" style="background:${bg}">${kw(k, 42)}</div><div><b>${name}</b><span class="why">${why}</span></div>${mi("chevron_right", "go")}</div>`;
+
+function planCard(k, title, meta, i, match) {
+  const joined = st.joined[i];
+  return `<div class="card plan"><div class="head"><div class="em" data-go="plan" style="cursor:pointer">${kw(k, 44)}</div><div><h4>${title}</h4><div class="meta">${meta}</div>${match ? `<span class="match">${mi("auto_awesome", "s")} Luna: coincide con tus gustos</span>` : ""}</div></div>
+  <div class="foot">${faces(joined ? "tú y 4 más" : "4 van")}<button class="cta sm ${joined ? "alt" : ""}" data-join="${i}">${joined ? "Apuntado" : "Me apunto"}</button></div></div>`;
+}
+
+const SCREENS = {
+inicio: () => `
+  <div class="top">
+    <div class="avatar">W</div>
+    <div style="display:flex;align-items:center;gap:4px"><button class="helpbtn" data-go="ayuda">${mi("support")}Ayuda</button><button class="iconbtn" data-theme>${mi(st.dark ? "light_mode" : "dark_mode")}</button></div>
+  </div>
+  <div class="hero">
+    <div class="t">Buenas noches, Wilson ⭐<small>Hoy me quedé pensando en tu examen.</small></div>
+    ${luna}
+  </div>
+  <div class="bond">${mi("favorite", "s lil")} Vínculo nivel 3 <div class="bar"><i></i></div> 12 días</div>
+
+  <div class="card">
+    <div class="memo"><div class="ic">${kw("book", 34)}</div>
+      <div><span class="tag">${mi("auto_awesome", "s")} Luna se acordó</span>
+      <b style="margin-top:6px">¿Cómo te fue en el examen de cálculo?</b>
+      <div class="muted">Me dijiste que era hoy y que estabas nervioso.</div></div>
+    </div>
+    <div style="margin-top:10px">
+      <button class="pill" data-qr="Creo que me fue bien">Me fue bien</button>
+      <button class="pill" data-qr="Más o menos, hubo cosas que no recordé">Regular</button>
+      <button class="pill" data-qr="Mal, estoy preocupado">Mal</button>
+    </div>
+  </div>
+
+  <div class="h3">¿Cómo te sientes ahora?</div>
+  <div class="moods">
+    ${["happy", "calm", "neutral", "sad", "anxious", "angry"].map(m => `<button data-go="chat" style="background:var(--wash)"><img src="${IMG}illustrations/${m}.png"></button>`).join("")}
+  </div>
+  <button class="cta" data-go="chat" style="margin-top:12px">Hablar con Luna</button>
+
+  <div class="h3">Luna te sugiere <small data-go="actividades">Ver actividades</small></div>
+  <div class="card" style="margin-top:0">
+    ${sug("calm", "#FFD9BB", "Respiración 4-7-8 · 3 min", "Para dormir tranquilo antes del examen", 'data-go="sesion"')}
+    ${sug("laugh", "#FFE6A7", "Dosis de risa · 3 videos", "Ayer te ayudó después de un día pesado", 'data-go="reir"')}
+  </div>
+
+  <div class="h3">Un plan para ti <small data-go="planes">Ver todos</small></div>
+  <div class="card plan" data-go="plan" style="cursor:pointer">
+    <div class="head"><div class="em">${kw("popcorn", 44)}</div>
+      <div><h4>Ver Dune 3 en Cineplanet</h4><div class="meta">Sáb 20 dic · 7:30 pm · 4 van</div>
+      <span class="match">${mi("auto_awesome", "s")} Luna: te gusta la ciencia ficción</span></div></div>
+  </div>
+  <div style="height:6px"></div>`,
+
+chat: () => `
+  ${back(`<span style="display:flex;align-items:center;gap:10px"><img class="minil" src="${LUNA}"><span>Luna<div class="muted" style="font-weight:600">te recuerda</div></span></span>`, `<button class="iconbtn" data-go="voz" title="Modo voz">${mi("graphic_eq")}</button><button class="iconbtn" data-go="ayuda" title="Ayuda" style="color:#B3261E">${mi("support")}</button>`)}
+  <div class="chatwrap" id="chat">
+    <div class="recall">${mi("psychology", "s")} Recordé: examen de cálculo (jueves) · Toby</div>
+    ${lmsg("¡Hola, Wilson! Ayer me contaste del examen de cálculo. ¿Cómo te fue?")}
+    <div class="msg u">Más o menos… me bloqueé en la última pregunta</div>
+    ${lmsg("Uf, esa sensación es horrible. Pero estudiaste con tu música lo-fi toda la semana, eso cuenta. ¿Quieres contarme qué pasó o prefieres que respiremos un momento?")}
+  </div>`,
+
+voz: () => `
+  ${back("Hablar con Luna", `<button class="iconbtn" data-go="chat" title="Volver a escribir">${mi("keyboard")}</button>`)}
+  <div class="voicewrap">
+    <div class="vluna ${st.vstate === 1 || st.vstate === 2 ? "on" : ""}"><img src="${LUNA}"></div>
+    <div class="vstate">${["Toca para hablar", "Te escucho…", "Luna está respondiendo…", "Luna"][st.vstate]}</div>
+    <div class="vtext" id="vuser">${st.vstate === 0 ? '<span class="muted">Cuéntame lo que quieras, como si fuera una nota de voz.</span>' : ""}</div>
+    <div class="vtext l" id="vluna" style="${st.vstate >= 2 ? "" : "display:none"}"></div>
+    <button class="bigmic ${st.vstate === 1 ? "on" : ""}" data-vmic>${mi(st.vstate === 1 ? "stop" : "mic")}</button>
+    <div class="muted">${st.vstate === 1 ? "Toca para terminar" : "Luna te responderá en voz alta"}</div>
+  </div>`,
+
+onboarding: () => {
+  const Q = [
+    ["¡Hola! Soy Luna. Voy a acompañarte, y lo que me cuentes lo recordaré para preguntarte después. ¿Cómo te llamo?", "name"],
+    [`Encantada, ${st.obName || "Wilson"}. ¿Qué te tiene estresado últimamente?`, ["Exámenes", "Trabajo", "Dormir mal", "Familia", "Soledad", "Dinero", "Futuro"]],
+    ["¿Y qué te gusta? Así sabré qué recomendarte.", ["Películas sci-fi", "Música lo-fi", "Mascotas", "Videojuegos", "Deportes", "Salir con amigos", "Leer"]],
+    ["¿A qué hora quieres que te escriba para ver cómo estás?", ["Mañana · 8 am", "Tarde · 6 pm", "Noche · 9 pm"]],
+    ["Para escribirte necesito permiso de notificaciones. Te escribiré <b>máximo una vez al día</b>, nunca de madrugada, y puedes cambiarlo cuando quieras.", "perm"],
+  ];
+  const hist = Q.slice(0, st.ob).map((q, i) => `<div class="msg l">${q[0]}</div><div class="msg u">${i === 0 ? (st.obName || "Wilson") : i === 4 ? "Permitir" : (st.obSel[i].join(", ") || "Saltar")}</div>`).join("");
+  let cur = "";
+  if (st.ob < Q.length) {
+    const q = Q[st.ob];
+    cur = `<div class="msg l">${q[0]}</div>`;
+    if (q[1] === "name") cur += `<input class="inp" id="obname" placeholder="Tu nombre o apodo" value="${st.obName}"><button class="cta" data-obnext style="margin-top:10px">Siguiente</button>`;
+    else if (q[1] === "perm") cur += `<button class="cta" data-obnext>Permitir notificaciones</button><div style="height:8px"></div><button class="cta alt" data-obnext>Ahora no</button>`;
+    else cur += `<div class="chips">${q[1].map(c => `<button class="pill ${st.obSel[st.ob].includes(c) ? "sel" : ""}" data-obchip="${c}">${c}</button>`).join("")}</div><button class="cta" data-obnext>${st.ob === 3 ? "Listo" : "Siguiente"}</button>${st.ob !== 3 ? '<div style="text-align:center;margin-top:8px"><a class="muted" data-obnext style="cursor:pointer">Saltar</a></div>' : ""}`;
+  } else {
+    const items = [...st.obSel[1].map(x => "Te estresa: " + x), ...st.obSel[2].map(x => "Te gusta: " + x), ...st.obSel[3].map(x => "Te escribo: " + x)];
+    cur = `<div class="card gate" style="padding:18px 14px"><img src="${LUNA}" style="width:80px"><h3>¡Listo, ${st.obName || "Wilson"}!</h3><p class="muted">Ya recuerdo esto de ti. Puedes verlo o borrarlo cuando quieras en Perfil.</p>
+      <div class="chips" style="justify-content:center;margin-top:10px">${(items.length ? items : ["Tu nombre: " + (st.obName || "Wilson")]).map(x => `<span class="pill">${x}</span>`).join("")}</div>
+      <button class="cta" data-obdone style="margin-top:10px">Empezar con Luna</button></div>`;
+  }
+  return `<div style="padding-top:8px"></div>
+    <div class="obstep">${[0, 1, 2, 3, 4].map(i => `<i class="${i <= st.ob ? "on" : ""}"></i>`).join("")}</div>
+    <div style="text-align:center"><img src="${LUNA}" style="width:${st.ob === 0 ? 120 : 70}px;animation:bob 3.2s ease-in-out infinite"></div>
+    <div class="chatwrap obq">${hist}${cur}</div>
+    <div style="text-align:center;margin-top:12px"><a class="muted" data-obdone style="cursor:pointer">Saltar presentación</a></div>`;
+},
+
+notif: () => `
+  <div class="lock">
+    <div class="clock">21:04</div>
+    <div class="date">martes, 16 de diciembre</div>
+    <div class="widget"><img class="l" src="${LUNA}"><div><b style="font-size:13px">¿Cómo estás?</b><div style="font-size:11px;opacity:.9">Registro rápido</div></div>
+      <div class="fs">${["sad", "anxious", "neutral", "calm", "happy"].map(f => `<button data-toast="Guardado en tu diario. Luna lo tendrá en cuenta"><img src="${IMG}illustrations/${f}.png"></button>`).join("")}</div></div>
+    <div class="notif">
+      <div class="hd"><img src="${LUNA}">LUNA<span>ahora</span></div>
+      <b>¿Cómo te fue en el examen de cálculo?</b>
+      <p>Me dijiste que hoy era el día. Cuéntame cuando quieras, sin presión.</p>
+      <div class="nacts">
+        <button data-qr="Creo que me fue bien" data-fromnotif><img src="${IMG}illustrations/happy.png">Bien</button>
+        <button data-qr="Más o menos, hubo cosas que no recordé" data-fromnotif><img src="${IMG}illustrations/neutral.png">Regular</button>
+        <button data-qr="Mal, estoy preocupado" data-fromnotif><img src="${IMG}illustrations/sad.png">Mal</button>
+        <button data-go="chat" data-fromnotif style="justify-content:center;gap:2px">${mi("chat_bubble")}Responder</button>
+      </div>
+    </div>
+    <div class="notif" style="opacity:.92">
+      <div class="hd"><img src="${LUNA}">LUNA<span>hace 2 h</span></div>
+      <b>Tu plan es mañana</b>
+      <p>“Ver Dune 3 en Cineplanet” · sábado 7:30 pm. ¿Quieres que te ayude a prepararte?</p>
+    </div>
+    <div class="lockhint">Máximo 1 mensaje de seguimiento al día · silencio de 11 pm a 8 am</div>
+  </div>`,
+
+ayuda: () => `
+  ${back("Ayuda ahora")}
+  <div class="hband"><img src="${LUNA}"><h3>Estoy aquí contigo</h3><div style="font-size:13.5px;line-height:1.45">No tienes que pasar por esto solo. Elige lo que necesites ahora mismo.</div></div>
+  <div class="hopt call" data-toast="Abriría el teléfono para llamar al 113 (opción 5)"><div class="hic">${mi("call")}</div><div class="c"><b>Llamar a la Línea 113, opción 5</b><small>Salud mental · gratuita · 24 horas</small></div></div>
+  <div class="hopt" data-toast="Abriría el teléfono para llamar al 106"><div class="hic" style="background:#FDE3E0;color:#B3261E">${mi("emergency")}</div><div class="c"><b>Emergencias · SAMU 106</b><small>Si estás en peligro inmediato</small></div></div>
+  <div class="hopt" data-toast="Enviaría un mensaje a tu persona de confianza"><div class="hic" style="background:#FFE6A7;color:#9A6F00">${mi("favorite")}</div><div class="c"><b>Escribir a mi persona de confianza</b><small>Mamá · la eliges en Perfil</small></div></div>
+  <div class="hopt" data-go="sesion"><div class="hic" style="background:#FFD9BB">${kw("calm", 36)}</div><div class="c"><b>Respirar conmigo · 1 minuto</b><small>Luna te guía paso a paso</small></div></div>
+  <div class="hopt" data-toast="Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas"><div class="hic" style="background:#CDE8B8">${kw("tree", 36)}</div><div class="c"><b>Volver al presente (5-4-3-2-1)</b><small>Un ejercicio para cuando todo da vueltas</small></div></div>
+  <p class="muted" style="text-align:center;margin-top:10px">Luna te acompaña, pero no reemplaza a un profesional.</p>`,
+
+memoria: () => !st.guest ? `
+  ${back("Lo que Luna recuerda")}
+  <p class="muted" style="margin:0 2px 8px">Solo tú ves esto. Puedes borrar cualquier recuerdo y Luna lo olvidará.</p>
+  <div class="card" id="memlist">
+    ${st.memos.map((m, i) => `<div class="mem"><div class="ic">${mi(m.ic)}</div><div>${m.t}<small>${m.s}</small></div><button data-del="${i}" title="Olvidar">${mi("delete_outline")}</button></div>`).join("") || '<p class="muted">Luna aún no recuerda nada. Cuéntale algo.</p>'}
+  </div>
+  <div class="card"><div class="toggle"><div><b style="font-size:14px">Luna aprende de mis conversaciones</b><div class="muted">Si lo apagas, no guarda recuerdos nuevos.</div></div><div class="sw"></div></div></div>
+  <button class="cta alt" data-toast="Se borrarían todos los recuerdos (con confirmación)">Olvidar todo</button>` : gate("La memoria de Luna se guarda en tu cuenta para que te recuerde en todos tus dispositivos."),
+
+planes: () => st.guest ? `
+  ${title("Planes")}
+  <div class="blur">${planCard("popcorn", "Ver Dune 3 en Cineplanet", "Sáb 20 dic · 7:30 pm", 0)}${planCard("cup", "Café y estudio en Starbucks", "Dom 21 dic · 3:00 pm", 1)}</div>
+  ${gate("Crea tu cuenta para ver planes cerca de ti y apuntarte con personas que comparten tus gustos.")}` : `
+  ${title("Planes", `<button class="iconbtn" data-toast="Filtros por zona y fecha">${mi("tune")}</button>`)}
+  <p class="muted" style="margin:-6px 2px 8px">Personas con gustos en común, en lugares públicos.</p>
+  <div><button class="pill on">Todos</button><button class="pill">Cine</button><button class="pill">Aire libre</button><button class="pill">Comida</button><button class="pill">Estudio</button></div>
+  ${planCard("popcorn", "Ver Dune 3 en Cineplanet", "Sáb 20 dic · 7:30 pm · Cineplanet Centro", 0, true)}
+  ${planCard("cup", "Café y estudio en Starbucks", "Dom 21 dic · 3:00 pm · Starbucks Parque", 1)}
+  ${planCard("mountain", "Paseo en bici por la costa", "Dom 21 dic · 8:00 am · Malecón", 2)}
+  ${planCard("dice", "Tarde de juegos de mesa", "Vie 26 dic · 6:00 pm · Café Dado", 3)}
+  <div style="height:70px"></div>
+  <button class="fab" data-go="crear">${mi("add", "s")} Crear plan</button>`,
+
+plan: () => !st.guest ? `
+  ${back("Plan", `<button class="iconbtn" data-toast="Reportar o bloquear este plan">${mi("flag")}</button>`)}
+  <div class="card plan" style="margin-top:0">
+    <div class="head"><div class="em">${kw("popcorn", 44)}</div><div><h4>Ver Dune 3 en Cineplanet</h4><div class="meta">Organiza Mariana · vínculo nivel 4</div></div></div>
+    <div class="meta" style="margin-top:12px;line-height:2">
+      <div class="li">${mi("location_on", "s")} Cineplanet Centro (lugar público)</div>
+      <div class="li">${mi("calendar_month", "s")} Sábado 20 dic · 7:30 pm</div>
+      <div class="li">${mi("group", "s")} <span id="cupo">4</span> de 8 personas</div></div>
+    <p style="font-size:14px">“Quiero ver Dune 3 pero no tengo con quién. ¿Quién se anima? Después podemos tomar algo.”</p>
+    ${faces("Mariana, Alex, Jorge y 1 más")}
+  </div>
+  ${lunaSays("Te lo sugiero porque te gusta la ciencia ficción y hablaste de querer salir más. Si te da nervios ir solo, puedo ayudarte a prepararte.", "Luna opina")}
+  <div class="safe">${mi("shield", "s")}<div>Quedan en lugar público. Comparte tu ubicación con alguien de confianza y reporta cualquier conducta rara.</div></div>
+  <button class="cta" id="join">Me apunto</button>
+  <div style="height:8px"></div>
+  <button class="cta alt" data-toast="Chat grupal del plan (se abre al apuntarte)">${mi("chat_bubble", "s")} Chat del plan</button>` : gate("Necesitas cuenta para ver los detalles y apuntarte."),
+
+crear: () => !st.guest ? `
+  ${back('<span style="display:block;text-align:center;margin-right:40px">Crear plan</span>')}
+  <div class="steplbl" style="margin-top:4px">1. ¿Qué tipo de plan es?</div>
+  <div class="types">
+    ${PTYPES.map((t, i) => `<button data-ptype="${i}" class="${i === 0 ? "on" : ""}" style="background:${t[2]}">${kw(t[1], 46)}${t[0]}</button>`).join("")}
+  </div>
+  <div class="steplbl">2. ¿Qué quieres hacer?</div>
+  <input class="inp" id="pwhat" placeholder="${PTYPES[0][3]}">
+  <div class="steplbl">3. ¿Dónde? (lugar público)</div>
+  <input class="inp" id="pwhere" placeholder="${PTYPES[0][4]}">
+  <div class="two" style="margin-top:14px">
+    <div><small>Fecha</small><input class="inp" value="20/12/2026"></div>
+    <div><small>Hora</small><input class="inp" value="19:00"></div>
+  </div>
+  <div class="steplbl">4. ¿Cuántos lugares hay?</div>
+  <div class="stepper"><button data-step="-1">${mi("remove")}</button><b id="cupoN">4</b><button data-step="1">${mi("add")}</button><span class="muted">personas, contigo incluido/a</span></div>
+  <div class="lunahint"><img src="${LUNA}"><div id="lhint">${PTYPES[0][5]}</div></div>
+  <div class="ack" id="ack"><i>${mi("check", "s")}</i><div>Entiendo que debemos quedar en un lugar público y que otras personas pueden reportar este plan.</div></div>
+  <button class="cta off" id="publish">Publicar plan</button>
+  <div style="height:8px"></div>` : gate("Para crear planes necesitas una cuenta."),
+
+actividades: () => `
+  ${title("Actividades", `<img class="minil" src="${LUNA}">`)}
+  <div class="card" style="margin-top:-4px">
+    <span class="tag">${mi("bedtime", "s")} ${st.guest ? "Para esta noche" : "Luna te sugiere · esta noche"}</span>
+    <div style="height:6px"></div>
+    ${sug("calm", "#FFD9BB", "Respiración 4-7-8", `3 min · ${st.guest ? "para bajar el ritmo" : "tienes examen mañana"}`, 'data-go="sesion"')}
+    ${sug("laugh", "#FFE6A7", "Dosis de risa", `8 min · ${st.guest ? "3 videos cortos" : "te gusta el humor absurdo"}`, 'data-go="reir"')}
+    ${sug("moon", "#BFD8F2", "Historia de Luna para dormir", `12 min · ${st.guest ? "para descansar" : "llevas 2 noches durmiendo poco"}`, 'data-need="3"')}
+    ${st.guest ? `<div class="muted" style="margin-top:6px;display:flex;gap:6px;align-items:center">${mi("lock", "s")}<span><a data-go="registro" style="color:var(--primary);font-weight:700;cursor:pointer">Con cuenta</a>, Luna elige según lo que sabe de ti.</span></div>` : ""}
+  </div>
+  <div class="h3">¿Qué necesitas ahora?</div>
+  <div class="needs">
+    ${NEEDS.map((n, i) => `<button data-need="${i}" style="background:${n[3]}">${kw(n[1], 58)}<b>${n[0]}</b><small>${n[2]}</small></button>`).join("")}
+    <button class="wide" data-go="planes" style="background:#B5E8D2">${kw("together", 54)}<div><b>Estar con alguien</b><br><small>Planes con gente que comparte tus gustos</small></div></button>
+  </div>
+  <div class="h3">Sonidos y música</div>
+  <div class="card" style="margin-top:0">
+    ${sug("rain", "#DCE8F7", "Sonidos relajantes", "Lluvia, olas, fogata · sin internet", 'data-go="sonidos"')}
+    ${sug("note", "#D9D4ED", "Tu música con Luna", st.spotify ? "Spotify conectado" : "Conecta Spotify", 'data-go="musica"')}
+  </div>
+  <div class="h3">Duración</div>
+  <div><button class="pill on">Todas</button><button class="pill">1 min</button><button class="pill">5 min</button><button class="pill">15+ min</button></div>
+  ${st.guest ? "" : `<div class="card" data-go="diario" style="cursor:pointer"><div class="toggle"><div><b style="font-size:14px;display:flex;gap:6px;align-items:center">${mi("trending_up", "s")} Lo que mejor te funciona</b><div class="muted">Respirar te baja el estrés más que todo lo demás</div></div>${mi("chevron_right", "go")}</div></div>`}
+  <div style="height:6px"></div>`,
+
+necesidad: () => { const n = NEEDS[st.need]; return `
+  ${back(n[0])}
+  <div class="band" style="background:${n[3]}">${kw(n[1], 76)}<h3>${n[0]}</h3><div style="font-size:13.5px;display:flex;gap:8px;align-items:center"><img src="${LUNA}" style="width:30px">${st.guest ? "Elige lo que te apetezca." : n[4]}</div></div>
+  <div class="card">
+    ${n[5].map(it => sug(it[0], "var(--wash)", `${it[1]}${it[4] && !st.guest ? `<span class="badge">${mi("check", "xs")} ${it[4]}</span>` : ""}`, it[2], it[3].startsWith("toast:") ? `data-toast="${it[3].slice(6)}"` : `data-go="${it[3]}"`)).join("")}
+  </div>
+  <p class="muted" style="text-align:center">Antes y después te preguntaré cómo te sientes.</p>`; },
+
+sesion: () => {
+  const fc = act => `<div class="faces5">${FACES.map((f, i) => `<button data-${act}="${i}"><img src="${IMG}illustrations/${f[0]}.png">${f[1]}</button>`).join("")}</div>`;
+  const head = back("Respiración 4-7-8", '<span class="muted">3 min</span>');
+  if (st.ses === 0) return head + `
+    <div class="card gate" style="padding:20px 16px"><img src="${LUNA}" style="width:84px"><h3>Antes de empezar…</h3><p class="muted">¿Cómo te sientes ahora mismo? Así sabremos si te ayudó.</p>${fc("before")}</div>`;
+  if (st.ses === 1) return head + `
+    <div class="breath"><img src="${LUNA}"></div>
+    <div class="phase" id="phase">Inhala… 4</div>
+    <p class="muted" style="text-align:center">Sigue a Luna: crece al inhalar, se encoge al soltar el aire.</p>
+    <button class="cta" data-endses style="margin-top:14px">Terminar</button>`;
+  if (st.ses === 2) return head + `
+    <div class="card gate" style="padding:20px 16px"><h3>¡Bien hecho!</h3><p class="muted">¿Y ahora, cómo te sientes?</p>${fc("after")}</div>`;
+  const b = FACES[st.before], a = FACES[st.after], better = st.after > st.before;
+  return head + `
+    <div class="card gate" style="padding:20px 16px">
+      <h3>${better ? "Te ayudó" : "Gracias por intentarlo"}</h3>
+      <div class="cmp"><div><img src="${IMG}illustrations/${b[0]}.png">Antes<br>${b[1]}</div>${mi("arrow_forward", "arrow")}<div><img src="${IMG}illustrations/${a[0]}.png">Después<br>${a[1]}</div></div>
+      <div class="learn" style="display:block">${better ? "Luna aprendió: respirar te ayuda cuando estás tenso." : "Luna aprendió: probaremos otra cosa la próxima vez."}</div>
+    </div>
+    <button class="cta" data-go="actividades">Volver a actividades</button><div style="height:8px"></div>
+    <button class="cta alt" data-go="chat">Contarle a Luna cómo fue</button>`;
+},
+
+reir: () => {
+  const V = [["laugh", "Cuando intentas ser productivo a las 2 am", "Stand-up · humor absurdo", "4:12", "#FFE6A7"], ["dog", "Perritos que no entienden las escaleras", "Animales", "3:05", "#FFD9BB"], ["alien", "Si los alienígenas fueran tus compañeros", "Sci-fi cómico", "2:40", "#CDE8B8"]];
+  const head = back("Dosis de risa");
+  if (st.vid >= 3) return head + `
+    <div class="card gate" style="padding:20px 16px"><img src="${LUNA}" style="width:84px"><h3>¡Dosis completa!</h3><p class="muted">¿Te ayudó a despejarte?</p>
+    <div class="faces5">${FACES.map((f, i) => `<button data-toast="${i >= 3 ? "Luna aprendió: reír te sienta bien" : "Luna lo tendrá en cuenta"}" data-go="actividades"><img src="${IMG}illustrations/${f[0]}.png">${f[1]}</button>`).join("")}</div></div>
+    <p class="muted" style="text-align:center">Lo dejamos aquí para que no se vuelva scroll infinito.</p>`;
+  const v = V[st.vid];
+  return head + `
+    <div class="dots">${V.map((_, i) => `<i class="${i <= st.vid ? "on" : ""}"></i>`).join("")}</div>
+    ${st.guest ? "" : lunaSays("Sé que fue un día pesado y que te gusta el humor absurdo.", "Luna eligió")}
+    <div class="card">
+      <div class="thumb" style="background:${v[4]}">${kw(v[0], 96)}<div class="play">${mi("play_arrow")}</div><div class="dur">${v[3]}</div></div>
+      <b style="display:block;margin-top:10px;font-size:15px">${v[1]}</b>
+      <div class="muted">${v[2]} · ${st.vid + 1} de 3</div>
+      <div class="fb"><button data-fb="Luna aprendió: te gusta este estilo">${mi("thumb_up", "s")} Me hizo reír</button><button data-fb="Luna aprendió: menos de este estilo">${mi("thumb_down", "s")} No tanto</button></div>
+      <div class="learn" id="learn"></div>
+    </div>
+    <button class="cta" data-nextvid>${st.vid < 2 ? "Siguiente video" : "Terminar dosis"}</button>`;
+},
+
+sonidos: () => {
+  const S = [["rain", "Lluvia", "#DCE8F7"], ["wave", "Olas", "#BFD8F2"], ["fire", "Fogata", "#FFE0B5"], ["tree", "Bosque", "#CDE8B8"], ["wind", "Viento", "#D9D4ED"]];
+  return `
+  ${back("Sonidos relajantes")}
+  <div class="card gate" style="padding:18px 16px 16px;margin-top:0">
+    <div style="display:flex;justify-content:center;gap:4px;margin-bottom:8px">${kw("rain", 54)}${kw("fire", 54)}</div>
+    <b style="font-size:16px">${st.guest ? "Tu mezcla" : "Tu mezcla favorita para dormir"}</b>
+    <p class="muted" style="margin:4px 0 12px">${st.guest ? "Mueve las barras para crear tu ambiente." : "Luna: con lluvia y fogata dormiste mejor el martes."}</p>
+    <button class="bigplay" data-mixplay>${mi(st.mixOn ? "pause" : "play_arrow")}</button>
+    <div class="muted" style="margin:10px 0 6px">Apagar en</div>
+    <div class="timers">${[15, 30, 60].map(m => `<button class="pill ${st.timer === m ? "on" : ""}" data-timer="${m}">${m} min</button>`).join("")}<button class="pill ${st.timer === 0 ? "on" : ""}" data-timer="0">Sin límite</button></div>
+  </div>
+  <div class="card">
+    ${S.map(([k, n, c]) => `<div class="mix ${st.mix[k] ? "" : "off"}" id="mx-${k}"><div class="ic" style="background:${c}">${kw(k, 40)}</div><div class="c"><b>${n}<em id="mv-${k}">${st.mix[k]}%</em></b><input type="range" min="0" max="100" value="${st.mix[k]}" data-mix="${k}"></div></div>`).join("")}
+  </div>
+  <p class="muted" style="text-align:center">Funcionan sin internet. Antes y después te preguntaré cómo te sientes.</p>`;
+},
+
+musica: () => {
+  if (!st.spotify) return `
+  ${back("Tu música con Luna")}
+  <div class="card gate" style="margin-top:0">
+    <div style="display:flex;justify-content:center;gap:6px">${kw("note", 60)}<img src="${LUNA}" style="width:70px"></div>
+    <h3>Conecta tu Spotify</h3>
+    <p class="muted">Luna te pondrá música según cómo te sientes y lo que le contaste. Suena en tu Spotify y la controlas desde aquí.</p>
+    <div style="height:8px"></div>
+    <button class="spbtn" data-spconnect><i></i>Conectar con Spotify</button>
+    <p class="muted" style="margin-top:10px;font-size:11.5px">Necesitas la app de Spotify instalada y una cuenta Premium. Puedes desconectarlo cuando quieras desde Perfil.</p>
+  </div>
+  <div class="card"><div class="memo"><div class="ic">${kw("rain", 34)}</div><div><b>¿Sin Spotify?</b><div class="muted">Usa los sonidos relajantes de la app, funcionan sin cuenta.</div><button class="pill" data-go="sonidos" style="margin-top:8px">Ir a sonidos</button></div></div></div>`;
+  const P = [
+    ["focus", "#CDE8B8", "Lo-fi para estudiar", st.guest ? "Para concentrarte" : "Estudias mejor con lo-fi · te funcionó 4 veces"],
+    ["moon", "#BFD8F2", "Piano suave para dormir", st.guest ? "Para descansar" : "Tienes examen mañana, duerme bien"],
+    ["laugh", "#FFE6A7", "Canciones que suben el ánimo", st.guest ? "Para alegrarte" : "Para después de un día pesado"],
+  ];
+  return `
+  ${back("Tu música con Luna", `<span class="muted" style="display:flex;align-items:center;gap:5px"><i style="width:9px;height:9px;border-radius:50%;background:#1DB954;display:inline-block"></i>Spotify</span>`)}
+  ${st.guest ? "" : lunaSays("Sé que estudias mejor con lo-fi y que mañana tienes examen. Te preparé esto con un temporizador de 25 minutos.", "Luna eligió para ti")}
+  <div class="card" style="text-align:center">
+    <div class="cover" style="width:150px;height:150px;margin:4px auto 10px;background:#CDE8B8">${kw("focus", 100)}<span class="sp"></span></div>
+    <b style="font-size:16px">Lo-fi para estudiar</b>
+    <div class="muted">Playlist de Spotify · 2 h 10 min</div>
+    <div style="height:12px"></div>
+    <button class="cta" data-playpl="0" style="display:flex;align-items:center;justify-content:center;gap:6px">${mi("play_arrow")} Reproducir con temporizador</button>
+  </div>
+  <div class="h3">Para tu momento</div>
+  <div class="card" style="margin-top:0">
+    ${P.map((p, i) => `<div class="pl"><div class="cover" style="width:50px;height:50px;background:${p[1]}">${kw(p[0], 36)}</div><div class="c"><b>${p[2]}</b><span class="why">${p[3]}</span></div><button data-playpl="${i}">${mi("play_arrow")}</button></div>`).join("")}
+  </div>
+  <div class="h3">Desde tu Spotify</div>
+  <div class="card" style="margin-top:0">
+    <div class="pl"><div class="cover" style="width:50px;height:50px;background:#F6C6DA">${kw("note", 36)}</div><div class="c"><b>Tus me gusta</b><span class="why">342 canciones</span></div><button data-playpl="3">${mi("play_arrow")}</button></div>
+    <div class="pl"><div class="cover" style="width:50px;height:50px;background:#FFD9BB">${kw("cup", 36)}</div><div class="c"><b>Mañanas tranquilas</b><span class="why">Tu playlist · 48 canciones</span></div><button data-playpl="4">${mi("play_arrow")}</button></div>
+  </div>
+  <p class="muted" style="text-align:center">Al terminar te preguntaré cómo te sientes para aprender qué música te ayuda.</p>`;
+},
+
+registro: () => `
+  ${back("Crear cuenta")}
+  <div class="gate" style="padding-top:4px"><img src="${LUNA}"><h3>Deja que Luna te conozca</h3><p class="muted">Con una cuenta, Luna te recuerda aunque cambies de teléfono.</p></div>
+  <div class="card">
+    <div class="benefit"><div class="ic">${kw("chat", 34)}</div><div><b>Luna te recuerda</b><span class="muted">Exámenes, gustos y cómo te fue. Te pregunta por ellos.</span></div></div>
+    <div class="benefit"><div class="ic">${kw("together", 34)}</div><div><b>Planes con gente afín</b><span class="muted">Apúntate o crea uno: cine, café, paseos.</span></div></div>
+    <div class="benefit"><div class="ic">${kw("calm", 34)}</div><div><b>Actividades a tu medida</b><span class="muted">Luna aprende qué te calma y qué te hace reír.</span></div></div>
+  </div>
+  <button class="cta" data-go="inicio" data-reg>Continuar con Google</button>
+  <div style="height:8px"></div>
+  <button class="cta alt" data-go="inicio" data-reg>Registrarme con correo</button>
+  <p class="muted" style="text-align:center;margin-top:12px">Como invitado puedes respirar, dibujar y jugar, pero Luna no guarda recuerdos.</p>`,
+
+diario: () => `
+  ${title("Diario")}
+  <div class="stat"><div><b>12</b><small>días de racha</small></div><div><b>27</b><small>entradas</small></div><div><b>5</b><small>momentos de Luna</small></div></div>
+  ${st.guest ? "" : `<div class="card"><span class="tag">${mi("trending_up", "s")} Lo que te funciona</span>
+    <div class="muted" style="margin:6px 0 4px">Según tus caritas de antes y después</div>
+    <div class="works"><span>${kw("calm", 24)} Respirar</span><div class="bar"><i style="width:82%"></i></div><em>82%</em></div>
+    <div class="works"><span>${kw("dog", 24)} Caminar</span><div class="bar"><i style="width:68%"></i></div><em>68%</em></div>
+    <div class="works"><span>${kw("laugh", 24)} Reír</span><div class="bar"><i style="width:55%"></i></div><em>55%</em></div>
+    <div class="works"><span>${kw("focus", 24)} Lo-fi</span><div class="bar"><i style="width:61%"></i></div><em>61%</em></div>
+    <div class="works"><span>${kw("puzzle", 24)} Sudoku</span><div class="bar"><i style="width:30%"></i></div><em>30%</em></div>
+    <div class="muted" style="margin-top:6px">% de veces que te sentiste mejor después.</div></div>`}
+  <div class="h3">Esta semana</div>
+  <div class="card entry"><img src="${IMG}illustrations/anxious.png"><div><b>Nervioso por el examen</b><div class="muted">Hoy · Luna lo recordará</div></div></div>
+  <div class="card entry"><img src="${IMG}illustrations/calm.png"><div><b>Respiré con Luna antes de dormir</b><div class="muted">Ayer · 3 min</div></div></div>
+  <div class="card entry"><img src="${IMG}illustrations/happy.png"><div><b>Salí a caminar con Toby</b><div class="muted">Martes</div></div></div>
+  <div class="card"><span class="tag">${mi("mail", "s")} Carta semanal</span><p style="margin:8px 0 2px;font-size:14px">Luna ya escribió tu carta de la semana. Léela cuando quieras.</p></div>`,
+
+perfil: () => `
+  ${title("Perfil")}
+  <div class="card entry"><div class="avatar" style="width:56px;height:56px">W</div><div><b>Wilson Oswaldo</b><div class="muted">${st.guest ? "Invitado" : "Cuenta registrada · id #1042"}</div></div></div>
+  ${st.guest ? `<button class="cta" data-go="registro">Crear cuenta y desbloquear a Luna</button><div style="height:10px"></div>` : ""}
+  <div class="card" data-go="memoria" style="cursor:pointer"><div class="toggle"><div><b style="font-size:14px;display:flex;gap:6px;align-items:center">${mi("psychology", "s")} Lo que Luna recuerda</b><div class="muted">${st.guest ? "Disponible con cuenta" : st.memos.length + " recuerdos · ver, editar, borrar"}</div></div>${mi("chevron_right", "go")}</div></div>
+  <div class="card"><div class="toggle"><b style="font-size:14px;display:flex;gap:6px;align-items:center">${mi("language", "s")} Idioma</b><div><span class="pill on" style="margin:0">Español</span><span class="pill" style="margin:0 0 0 4px">English</span></div></div></div>
+  <div class="card"><div class="toggle"><b style="font-size:14px;display:flex;gap:6px;align-items:center">${mi("dark_mode", "s")} Tema oscuro</b><div class="sw" data-theme style="cursor:pointer;${st.dark ? "" : "background:var(--border)"}"></div></div></div>
+  <div class="card" data-go="musica" style="cursor:pointer"><div class="toggle"><div><b style="font-size:14px;display:flex;gap:8px;align-items:center"><i style="width:14px;height:14px;border-radius:50%;background:#1DB954;display:inline-block"></i> Spotify</b><div class="muted">${st.spotify ? "Conectado · Luna puede sugerirte música" : "No conectado · conéctalo para que Luna te ponga música"}</div></div>${mi("chevron_right", "go")}</div></div>
+  <div class="card" data-go="notif" style="cursor:pointer"><div class="toggle"><div><b style="font-size:14px;display:flex;gap:6px;align-items:center">${mi("notifications", "s")} Mensajes de Luna</b><div class="muted">Máx. 1 al día · 9:00 pm · silencio 11 pm – 8 am</div></div>${mi("chevron_right", "go")}</div></div>
+  <div class="card" data-go="ayuda" style="cursor:pointer"><div class="toggle"><div><b style="font-size:14px;display:flex;gap:6px;align-items:center;color:#B3261E">${mi("support", "s")} Ayuda inmediata</b><div class="muted">Líneas de ayuda y tu persona de confianza</div></div>${mi("chevron_right", "go")}</div></div>
+  <div class="h3">Guardados</div>
+  <div class="card"><div class="muted">Frases de Luna · Mis dibujos · Historial de sudoku</div></div>
+  <p class="muted" style="text-align:center;margin-top:14px">Luna te acompaña, pero no reemplaza a un profesional. Si estás en crisis, busca ayuda.</p>`,
+};
+
+/* ---- render ---- */
+const $ = s => document.querySelector(s);
+function render() {
+  $("#device").classList.toggle("dark", st.dark);
+  $("#body").innerHTML = SCREENS[st.screen]();
+  $("#body").scrollTop = 0;
+  $("#composer").style.display = st.screen === "chat" ? "flex" : "none";
+  stopListen(true);
+  const full = FULL.includes(st.screen);
+  $("#nav").style.display = full ? "none" : "";
+  document.querySelector(".status").style.display = st.screen === "notif" ? "none" : "";
+  const m = $("#mini");
+  if (st.playing && !full) {
+    m.classList.add("show");
+    m.innerHTML = `<div class="cover" style="width:42px;height:42px;border-radius:12px;background:${st.playing[1]}">${kw(st.playing[0], 30)}</div><div class="c"><b>${st.playing[2]}</b><small><i></i>${st.paused ? "En pausa" : "Spotify"}${st.playing[3] ? " · para en 25 min" : ""}${st.paused ? "" : '<span class="eq"><b></b><b></b><b></b></span>'}</small></div><button data-mpause>${mi(st.paused ? "play_arrow" : "pause")}</button><button data-mnext>${mi("skip_next")}</button><button data-mclose>${mi("close", "s")}</button>`;
+  } else { m.classList.remove("show"); m.innerHTML = ""; }
+  const tab = tabOf(st.screen);
+  $("#nav").innerHTML = NAV.map(n => `<button class="${n.id === tab ? "on" : ""}" data-go="${n.id}">${mi(n.i, "navi")}${n.l}${st.guest && n.lock ? `<span class="lock">${mi("lock", "xs")}</span>` : ""}</button>`).join("");
+  $("#side").innerHTML = SIDE.map(s => `<button class="sbtn ${s[0] === st.screen ? "on" : ""}" data-go="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join("");
+  const cur = SIDE.find(s => s[0] === st.screen);
+  $("#note").innerHTML = cur ? `<b>Qué cambia:</b> ${cur[3]}` : "";
+  $("#bGuest").classList.toggle("on", st.guest); $("#bUser").classList.toggle("on", !st.guest);
+  $("#bLight").classList.toggle("on", !st.dark); $("#bDark").classList.toggle("on", st.dark);
+  document.body.style.background = st.dark ? "#1E1829" : "#EDE5DA";
+}
+function go(s, push = true) { if (s === "voz") st.vstate = 0; if (s === "onboarding") st.ob = 0; if (s === "sesion") st.ses = 0; if (s === "reir") st.vid = 0; if (push && s !== st.screen) st.stack.push(st.screen); st.screen = s; render(); }
+function runBreath() {
+  const seq = [["Inhala…", 4], ["Sostén…", 7], ["Suelta el aire…", 8]]; let k = 0, n = seq[0][1];
+  clearInterval(runBreath.t);
+  runBreath.t = setInterval(() => { const el = document.getElementById("phase"); if (!el) return clearInterval(runBreath.t);
+    n--; if (n <= 0) { k = (k + 1) % 3; n = seq[k][1]; } el.textContent = seq[k][0] + " " + n; }, 1000);
+}
+/* Voz: usa el reconocimiento real del navegador si existe (Chrome), si no, lo simula */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SIM = "Hoy estoy muy cansado, el examen me salió más o menos y no paro de pensar en eso";
+let rec = null, simT = null, listening = false;
+function startListen(onText, onEnd) {
+  listening = true; let finalTxt = "";
+  const simulate = () => { const w = SIM.split(" "); let i = 0; clearInterval(simT);
+    simT = setInterval(() => { if (!listening) return clearInterval(simT); i++; onText(w.slice(0, i).join(" ")); if (i >= w.length) { clearInterval(simT); } }, 170); };
+  if (SR && location.protocol !== "file:") {
+    try { rec = new SR(); rec.lang = "es-PE"; rec.interimResults = true; rec.continuous = true;
+      rec.onresult = e => { finalTxt = Array.from(e.results).map(r => r[0].transcript).join(""); onText(finalTxt); };
+      rec.onerror = () => { rec = null; simulate(); };
+      rec.onend = () => { if (listening && rec) { listening = false; onEnd && onEnd(); } };
+      rec.start(); return; } catch (_) { rec = null; }
+  }
+  simulate();
+}
+function stopListen(silent) {
+  if (!listening) return; listening = false; clearInterval(simT);
+  if (rec) { try { rec.stop(); } catch (_) {} rec = null; }
+  const c = document.getElementById("composer"); if (c) c.classList.remove("listening");
+  document.getElementById("listenbar").classList.remove("show");
+}
+function speak(t) {
+  if (!("speechSynthesis" in window)) { toast("Luna lo leería en voz alta"); return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = .97; u.pitch = 1.15;
+  const v = speechSynthesis.getVoices().find(v => /^es/i.test(v.lang) && /female|mujer|helena|laura|elvira|paulina|monica|sabina/i.test(v.name)) || speechSynthesis.getVoices().find(v => /^es/i.test(v.lang));
+  if (v) u.voice = v; speechSynthesis.speak(u);
+}
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 2200); }
+function say(txt, who) { $("#chat").insertAdjacentHTML("beforeend", who === "l" ? lmsg(txt) : `<div class="msg ${who}">${txt}</div>`); $("#body").scrollTop = 1e6; }
+const RISK = /(no quiero vivir|quiero morir|suicid|matarme|hacerme daño|desaparecer para siempre)/i;
+function lunaReply(u) {
+  if (RISK.test(u)) {
+    setTimeout(() => { $("#chat").insertAdjacentHTML("beforeend", `<div class="crisis"><b>Gracias por decírmelo. Lo que sientes importa y no tienes que pasarlo solo.</b><br>Ahora mismo puedes hablar con alguien que sabe ayudar. ¿Te muestro cómo?<br><button class="cta sm" data-go="ayuda">Ver ayuda ahora</button></div>`); $("#body").scrollTop = 1e6; }, 700);
+    return;
+  }
+  setTimeout(() => say("Gracias por contármelo. Lo guardo para acordarme mañana. ¿Quieres que hagamos una respiración de 1 minuto o prefieres seguir hablando?", "l"), 800);
+  st.memos.unshift({ ic: "edit_note", t: u.length > 38 ? u.slice(0, 38) + "…" : u, s: "Nuevo · recién aprendido" });
+}
+
+document.addEventListener("click", e => {
+  const ack = e.target.closest("#ack");
+  if (ack) { ack.classList.toggle("on"); $("#publish").classList.toggle("off", !ack.classList.contains("on")); return; }
+  if (e.target.closest("#mini") && !e.target.closest("button")) { go("musica"); return; }
+  const t = e.target.closest("button, [data-go], [data-theme], [data-qr], [data-toast], [data-need], [data-obnext], [data-obdone]"); if (!t) return;
+  if (t.id === "bGuest") { st.guest = true; render(); return; }
+  if (t.id === "bUser") { st.guest = false; render(); return; }
+  if (t.id === "bLight") { st.dark = false; render(); return; }
+  if (t.id === "bDark") { st.dark = true; render(); return; }
+  if (t.id === "csend") return send();
+  if (t.dataset.reg !== undefined) st.guest = false;
+  if (t.dataset.theme !== undefined) { st.dark = !st.dark; render(); return; }
+  if (t.dataset.back !== undefined) { st.screen = st.stack.pop() || "inicio"; render(); return; }
+  if (t.dataset.qr) { if (t.dataset.fromnotif !== undefined) { st.stack = ["inicio"]; st.screen = "chat"; render(); } else go("chat"); setTimeout(() => { say(t.dataset.qr, "u"); lunaReply(t.dataset.qr); }, 150); return; }
+  if (t.dataset.del !== undefined) { st.memos.splice(+t.dataset.del, 1); render(); toast("Luna olvidó ese recuerdo"); return; }
+  if (t.dataset.join !== undefined) { st.joined[t.dataset.join] = !st.joined[t.dataset.join]; render(); toast(st.joined[t.dataset.join] ? "Te apuntaste. Luna te recordará el plan" : "Saliste del plan"); return; }
+  if (t.id === "join") { t.textContent = "Apuntado"; t.classList.add("alt"); $("#cupo").textContent = 5; toast("Te apuntaste. Luna te recordará el plan"); return; }
+  if (t.dataset.ptype !== undefined) { document.querySelectorAll(".types button").forEach(b => b.classList.remove("on")); t.classList.add("on"); const d = PTYPES[+t.dataset.ptype]; $("#pwhat").placeholder = d[3]; $("#pwhere").placeholder = d[4]; $("#lhint").textContent = d[5]; return; }
+  if (t.dataset.step) { const n = $("#cupoN"); n.textContent = Math.min(12, Math.max(2, +n.textContent + +t.dataset.step)); return; }
+  if (t.id === "publish") { if (t.classList.contains("off")) { toast("Marca la casilla de seguridad para publicar"); return; } toast("Plan publicado (demo). Luna te recordará ese día"); go("planes"); return; }
+  if (t.id === "cmic") {
+    if (listening) { stopListen(); $("#cin").focus(); return; }
+    $("#composer").classList.add("listening"); $("#listenbar").classList.add("show"); $("#cin").value = "";
+    startListen(txt => { $("#cin").value = txt; }, () => stopListen());
+    return;
+  }
+  if (t.dataset.speak !== undefined) { const m = t.closest(".msg"); speak(m.textContent.replace("volume_up", "").trim()); return; }
+  if (t.dataset.vmic !== undefined) {
+    if (st.vstate === 1) {
+      const said = $("#vuser").textContent; stopListen(true); st.vstate = 2; render(); $("#vuser").textContent = said || SIM;
+      const reply = "Te escucho, Wilson. Estar cansado después de un examen es normal, diste lo mejor. ¿Qué tal si esta noche pones tu mezcla de lluvia y descansas? Mañana vemos juntos cómo te fue.";
+      setTimeout(() => { const el = $("#vluna"); el.style.display = ""; el.textContent = reply; speak(reply); st.vstate = 3; $(".vstate").textContent = "Luna"; $(".vluna").classList.remove("on"); }, 900);
+      return;
+    }
+    st.vstate = 1; render(); $("#vuser").textContent = "";
+    startListen(txt => { const el = document.getElementById("vuser"); if (el) el.textContent = txt; }, () => {});
+    return;
+  }
+  if (t.dataset.obchip) { const a = st.obSel[st.ob]; const c = t.dataset.obchip; if (st.ob === 3) a.length = 0; const i = a.indexOf(c); i >= 0 ? a.splice(i, 1) : a.push(c); render(); return; }
+  if (t.dataset.obnext !== undefined) { if (st.ob === 0) st.obName = ($("#obname").value || "").trim(); st.ob++; render(); $("#body").scrollTop = 1e6; return; }
+  if (t.dataset.obdone !== undefined) {
+    [...st.obSel[1].map(x => ({ ic: "sentiment_stressed", t: "Te estresa: " + x, s: "Lo contaste al conocer a Luna" })), ...st.obSel[2].map(x => ({ ic: "favorite", t: "Te gusta: " + x, s: "Lo contaste al conocer a Luna" }))].forEach(m => st.memos.unshift(m));
+    st.stack = []; st.screen = "inicio"; render(); toast("Luna ya te conoce un poquito"); return;
+  }
+  if (t.dataset.fromnotif !== undefined) st.stack = ["inicio"];
+  if (t.dataset.spconnect !== undefined) { st.spotify = true; render(); toast("Spotify conectado (demo)"); return; }
+  if (t.dataset.playpl !== undefined) { const L = [["focus", "#CDE8B8", "Lo-fi para estudiar", true], ["moon", "#BFD8F2", "Piano suave para dormir", true], ["laugh", "#FFE6A7", "Canciones que suben el ánimo"], ["note", "#F6C6DA", "Tus me gusta"], ["cup", "#FFD9BB", "Mañanas tranquilas"]]; st.playing = L[+t.dataset.playpl]; st.paused = false; render(); return; }
+  if (t.dataset.mpause !== undefined) { st.paused = !st.paused; render(); return; }
+  if (t.dataset.mnext !== undefined) { toast("Siguiente canción"); return; }
+  if (t.dataset.mclose !== undefined) { st.playing = null; render(); toast("¿Te ayudó la música? Luna lo anotará"); return; }
+  if (t.dataset.mixplay !== undefined) { st.mixOn = !st.mixOn; render(); if (st.mixOn) toast(st.timer ? `Sonando · se apaga en ${st.timer} min` : "Sonando sin límite"); return; }
+  if (t.dataset.timer !== undefined) { st.timer = +t.dataset.timer; render(); return; }
+  if (t.dataset.need !== undefined) { st.need = +t.dataset.need; go("necesidad"); return; }
+  if (t.dataset.before !== undefined) { st.before = +t.dataset.before; st.ses = 1; render(); runBreath(); return; }
+  if (t.dataset.endses !== undefined) { st.ses = 2; render(); return; }
+  if (t.dataset.after !== undefined) { st.after = +t.dataset.after; st.ses = 3; render(); return; }
+  if (t.dataset.nextvid !== undefined) { st.vid++; render(); return; }
+  if (t.dataset.fb) { const l = $("#learn"); l.textContent = t.dataset.fb; l.style.display = "block"; return; }
+  if (t.dataset.toast) toast(t.dataset.toast);
+  if (t.dataset.go) go(t.dataset.go);
+});
+function send() { stopListen(true); const i = $("#cin"); const v = i.value.trim(); if (!v) return; say(v, "u"); i.value = ""; lunaReply(v); }
+document.addEventListener("input", e => {
+  const k = e.target.dataset && e.target.dataset.mix; if (!k) return;
+  st.mix[k] = +e.target.value; $("#mv-" + k).textContent = st.mix[k] + "%"; $("#mx-" + k).classList.toggle("off", !st.mix[k]);
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "cin") send(); });
+const q = new URLSearchParams(location.search);
+if (q.get("s") && SCREENS[q.get("s")]) st.screen = q.get("s");
+st.spotify = q.get("sp") === "1"; if (q.get("play")) st.playing = ["focus", "#CDE8B8", "Lo-fi para estudiar", true];
+st.dark = q.get("dark") === "1"; st.guest = q.get("guest") === "1";
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static dashboard_tags %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div class="col-12">
+  <div id="content-main">
+    {% admin_dashboard_summary as dashboard %}
+    <div class="row" id="dashboard-summary-module">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="lueur-stat-card lueur-stat-card--lavender">
+          <div>
+            <div class="lueur-stat-value">{{ dashboard.active_users }}</div>
+            <div class="lueur-stat-label">{% translate "Active users" %}</div>
+          </div>
+          <i class="fas fa-user-circle lueur-stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="lueur-stat-card lueur-stat-card--mint">
+          <div>
+            <div class="lueur-stat-value">{{ dashboard.entries_last_7_days }}</div>
+            <div class="lueur-stat-label">{% translate "Entries (7 days)" %}</div>
+          </div>
+          <i class="fas fa-book-open lueur-stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="lueur-stat-card lueur-stat-card--mint">
+          <div>
+            <div class="lueur-stat-value">{{ dashboard.entries_last_30_days }}</div>
+            <div class="lueur-stat-label">{% translate "Entries (30 days)" %}</div>
+          </div>
+          <i class="fas fa-calendar-alt lueur-stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="lueur-stat-card lueur-stat-card--warn">
+          <div>
+            <div class="lueur-stat-value">{{ dashboard.crisis_flagged_last_7_days }}</div>
+            <div class="lueur-stat-label">{% translate "Crisis-flagged (7 days)" %}</div>
+          </div>
+          <i class="fas fa-triangle-exclamation lueur-stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="lueur-stat-card lueur-stat-card--warn">
+          <div>
+            <div class="lueur-stat-value">{{ dashboard.crisis_flagged_last_30_days }}</div>
+            <div class="lueur-stat-label">{% translate "Crisis-flagged (30 days)" %}</div>
+          </div>
+          <i class="fas fa-triangle-exclamation lueur-stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="lueur-stat-card lueur-stat-card--honey">
+          <div>
+            <div class="lueur-stat-value">{{ dashboard.average_streak }}</div>
+            <div class="lueur-stat-label">{% translate "Avg. check-in streak" %}</div>
+          </div>
+          <i class="fas fa-fire lueur-stat-icon"></i>
+        </div>
+      </div>
+    </div>
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+  </div>
+</div>
+{% endblock %}

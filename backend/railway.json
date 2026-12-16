@@ -1,0 +1,13 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "python manage.py collectstatic --noinput"
+  },
+  "deploy": {
+    "startCommand": "python manage.py migrate --noinput && python manage.py createcachetable && python manage.py seed_luna_content && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60",
+    "healthcheckPath": "/health/",
+    "healthcheckTimeout": 120,
+    "restartPolicyType": "ON_FAILURE"
+  }
+}

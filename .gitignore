@@ -1,0 +1,25 @@
+# ── Secretos (nunca subir) ──
+backend/.env
+backend/.env.*
+!backend/.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+frontend/lib/firebase_options.dart
+**/key.properties
+*.jks
+*.keystore
+**/serviceAccountKey.json
+**/*firebase*credential*.json
+
+# ── Generados / locales ──
+*.apk
+backend/.venv/
+backend/db.sqlite3
+backend/staticfiles/
+**/__pycache__/
+frontend/build/
+frontend/.dart_tool/
+frontend/.flutter-plugins-dependencies
+frontend/android/.gradle/
+frontend/android/local.properties
+.railway/

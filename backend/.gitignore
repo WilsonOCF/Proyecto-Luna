@@ -1,0 +1,66 @@
+# ============================================================
+# Secrets & credentials
+# ============================================================
+.env
+.env.*
+!.env.example
+
+# Firebase — cover any naming variant, not just the current filename
+firebase-credentials.json
+firebase-adminsdk*.json
+firebase-service-account*.json
+serviceAccountKey.json
+*firebase*credential*.json
+
+# Keys & certs
+*.pem
+*.key
+*.p12
+*.p8
+credentials.json
+
+# ============================================================
+# Django
+# ============================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/media/
+local_settings.py
+
+# ============================================================
+# Virtual environments
+# ============================================================
+.venv/
+venv/
+env/
+ENV/
+
+# ============================================================
+# Railway / deployment
+# ============================================================
+.railway/
+
+# ============================================================
+# IDE
+# ============================================================
+.idea/
+.vscode/
+
+# ============================================================
+# Logs — may contain PII if debug logging is ever verbose
+# ============================================================
+*.log
+logs/
+
+# ============================================================
+# Test / coverage artifacts
+# ============================================================
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/

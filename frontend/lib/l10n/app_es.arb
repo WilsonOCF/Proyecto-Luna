@@ -1,0 +1,482 @@
+{
+  "@@locale": "es",
+  "appName": "Luna",
+  "themeModeLight": "Claro",
+  "themeModeDark": "Oscuro",
+  "themeModeSystem": "Sistema",
+  "responseScreenTitle": "Respuesta de Luna",
+  "streakDaysWithLuna": "{days} días con Luna 🌸",
+  "@streakDaysWithLuna": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreetingMessage": "Buenas noches, {name} 🌙 {streak} días seguidos — eso es algo de lo que estar orgulloso.",
+  "@homeGreetingMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreetingNoEntries": "Hola {name}, soy Luna. Estoy aquí cuando quieras hablar 🌱",
+  "@homeGreetingNoEntries": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingMorningStreak": "¡Buenos días, {name}! Racha de {streak} días — qué bonito 🌸",
+  "@homeGreetingMorningStreak": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreetingMorning": "Buenos días, {name} ☀️ ¿Qué sientes hoy?",
+  "@homeGreetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingAfternoon": "Hola {name} 🌤️ ¿Cómo va tu día?",
+  "@homeGreetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingEveningNoStreak": "Buenas noches, {name} 🌙 Estoy aquí si quieres hablar.",
+  "@homeGreetingEveningNoStreak": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingLateNight": "Hola {name} ⭐ ¿Todavía despierto? Te escucho.",
+  "@homeGreetingLateNight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appTagline": "una lucecita para ti",
+  "onboardingSkip": "Saltar intro",
+  "onboardingTitle1": "Un espacio gentil,\nsolo para ti",
+  "onboardingSubtitle1": "Revisa cómo te sientes —\nsin presión, solo un momento tranquilo.",
+  "onboardingTitle2": "Conoce a Luna,\ntu compañera",
+  "onboardingSubtitle2": "Una compañera de IA amable para\nreflexionar, no una guía profesional.",
+  "onboardingTitle3": "Pasos pequeños,\ncrecimiento real",
+  "onboardingSubtitle3": "Preséntate por ti cada día y\nobserva cómo algo hermoso crece.",
+  "loginWelcomeBack": "Bienvenido de nuevo",
+  "loginSubtitle": "Luna está aquí cuando tú lo estés",
+  "loginCta": "Hablar con Luna",
+  "loginSignUpPrompt": "¿No tienes cuenta? ",
+  "loginSignUpAction": "Empezar a crecer",
+  "registerTitle": "Empieza tu camino",
+  "registerSubtitle": "Luna está lista para escucharte",
+  "registerCta": "Empezar a crecer",
+  "registerSignInPrompt": "¿Ya tienes cuenta? ",
+  "registerSignInAction": "Iniciar sesión",
+  "authContinueAsGuest": "Continuar como invitado",
+  "guestWarningTitle": "Un aviso rápido",
+  "guestWarningMessage": "Como invitado, tus entradas no se guardan al cerrar la app. Puedes registrarte cuando quieras para conservarlas y tu racha.",
+  "guestWarningRegisterInstead": "Registrarme mejor",
+  "authLogOut": "Cerrar sesión",
+  "profileGuestLogInLabel": "Iniciar sesión",
+  "profileGuestRegisterLabel": "Registrarse",
+  "authEmailLabel": "Correo",
+  "authEmailHint": "tu@email.com",
+  "authPasswordLabel": "Contraseña",
+  "authPasswordHint": "••••••••",
+  "authFullNameLabel": "Nombre completo",
+  "authFullNameHint": "Tu nombre",
+  "authForgotPassword": "¿Olvidaste tu contraseña?",
+  "authOrDivider": "o",
+  "forgotPasswordTitle": "Restablece tu contraseña",
+  "forgotPasswordSubtitle": "Ingresa tu correo y Luna te enviará un enlace para volver a entrar.",
+  "forgotPasswordCta": "Enviar enlace",
+  "forgotPasswordSuccessTitle": "Revisa tu correo",
+  "forgotPasswordSuccessSubtitle": "Enviamos un enlace para restablecer tu contraseña. Síguelo para crear una nueva.",
+  "forgotPasswordBackToLogin": "Volver al inicio de sesión",
+  "authContinueWithGoogle": "Continuar con Google",
+  "authSignUpWithGoogle": "Registrarse con Google",
+  "passwordStrengthTooShort": "Muy corta",
+  "passwordStrengthGettingThere": "Casi",
+  "passwordStrengthStrong": "Fuerte",
+  "authEmailInvalid": "Ingresa un correo válido",
+  "authPasswordTooShort": "La contraseña debe tener al menos 6 caracteres",
+  "authConfirmPasswordLabel": "Confirmar contraseña",
+  "authConfirmPasswordHint": "Vuelve a escribir tu contraseña",
+  "authConfirmPasswordMismatch": "Las contraseñas no coinciden",
+  "authFieldRequired": "Este campo es obligatorio",
+  "ageConfirmationLabel": "Tengo 18 años o más",
+  "ageConfirmationError": "Confirma que tienes 18 años o más para continuar",
+  "ageConfirmationDialogTitle": "Una cosa más",
+  "ageConfirmationDialogMessage": "Confirma que tienes 18 años o más para usar Luna.",
+  "ageConfirmationDialogConfirm": "Tengo 18 o más",
+  "ageConfirmationDialogDecline": "No tengo 18",
+  "ageConfirmationDeclinedMessage": "Tu cuenta se eliminó porque no puedes confirmar que tienes 18 años o más.",
+  "authErrorUserNotFound": "No hay una cuenta con este correo.",
+  "authErrorWrongPassword": "Correo o contraseña incorrectos.",
+  "authErrorEmailInUse": "Ya existe una cuenta con este correo.",
+  "authErrorInvalidEmail": "Ingresa un correo válido.",
+  "authErrorWeakPassword": "La contraseña es muy débil. Usa al menos 6 caracteres.",
+  "authErrorUserDisabled": "Esta cuenta ha sido deshabilitada.",
+  "authErrorTooManyRequests": "Demasiados intentos. Inténtalo más tarde.",
+  "authErrorNetworkFailed": "Sin conexión. Revisa tu red.",
+  "authErrorGeneric": "La autenticación falló. Inténtalo de nuevo.",
+  "authErrorLoginFailed": "El inicio de sesión falló. Inténtalo de nuevo.",
+  "authErrorRegisterFailed": "El registro falló. Inténtalo de nuevo.",
+  "authErrorLogoutFailed": "No se pudo cerrar sesión. Inténtalo de nuevo.",
+  "authErrorGoogleSyncFailed": "Entraste con Google, pero no se pudo sincronizar tu cuenta. Inténtalo de nuevo.",
+  "authErrorGoogleSignInFailed": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
+  "authErrorResetEmailFailed": "No se pudo enviar el correo de restablecimiento. Inténtalo de nuevo.",
+  "authErrorSyncLanguageFailed": "No se pudo sincronizar el idioma preferido.",
+  "moodLabelHappy": "Feliz",
+  "moodLabelSad": "Triste",
+  "moodLabelAngry": "Enojado",
+  "moodLabelAnxious": "Inquieto",
+  "moodLabelCalm": "Tranquilo",
+  "moodLabelExcited": "Emocionado",
+  "moodLabelGrateful": "Agradecido",
+  "moodLabelHopeful": "Esperanzado",
+  "moodLabelLonely": "Solo",
+  "moodLabelNeutral": "Neutral",
+  "moodLabelScared": "Asustado",
+  "moodLabelBurnout": "Agotado",
+  "moodLabelContentPeaceful": "Contento y en paz",
+  "commonCancel": "Cancelar",
+  "commonDelete": "Eliminar",
+  "commonTalkToLuna": "Hablar con Luna",
+  "commonSavedToQuotesSnack": "Guardado en citas 🌿",
+  "chatOfflineSnack": "Parece que no hay conexión — inténtalo cuando vuelvas 🌙",
+  "commonDismissBarrierLabel": "Cerrar",
+  "lunaName": "Luna",
+  "lunaAiSubtitle": "Compañera de IA",
+  "navHomeLabel": "Inicio",
+  "navJournalLabel": "Diario",
+  "navProfileLabel": "Perfil",
+  "moodEntryDeleteAllTitle": "¿Eliminar todas las entradas?",
+  "moodEntryDeleteAllMessage": "Esto elimina tus entradas del diario y lo que Luna recuerda de tus chats. Tus dibujos, citas y historial de Sudoku se quedan en este dispositivo.",
+  "moodEntryDeleteAllConfirm": "Eliminar todo",
+  "moodEntryDeleteAllFailedSnack": "No se pudieron eliminar tus entradas — inténtalo de nuevo.",
+  "homeMoodPromptLabel": "¿Cómo te sientes hoy?",
+  "homeThoughtsLabelSad": "¿Qué te pesa?",
+  "homeThoughtsLabelLonely": "¿Qué has tenido en mente?",
+  "homeThoughtsLabelAngry": "¿Qué lo provocó?",
+  "homeThoughtsLabelWorried": "¿Qué te preocupa?",
+  "homeThoughtsLabelBurnout": "¿Qué te ha drenado?",
+  "homeThoughtsLabelNeutralGood": "¿Qué está pasando hoy?",
+  "homeThoughtsLabelFeelGood": "¿Qué te hace sentir bien?",
+  "homeThoughtsLabelGrateful": "¿Por qué estás agradecido?",
+  "homeThoughtsLabelHopeful": "¿Qué esperas con ilusión?",
+  "homeThoughtsLabelDefault": "Cuéntame qué pasa...",
+  "homeMoodRequiredSnack": "Primero elige tu estado de ánimo",
+  "homeThoughtsRequiredSnack": "Comparte un poco de lo que piensas",
+  "homeThoughtsHint": "Qué tienes en mente hoy...",
+  "homeThoughtsEncouragementStart": "Qué tienes en mente... 🌱",
+  "homeThoughtsEncouragementContinue": "Sigue...",
+  "homeThoughtsEncouragementOpeningUp": "Te estás abriendo 🌿",
+  "homeThoughtsEncouragementBeautiful": "Hermosa reflexión 🌸",
+  "homeThoughtsEncouragementListening": "Luna te escucha 💜",
+  "homeRecentEntriesLabel": "Recuerdos recientes",
+  "homeSeeAllLabel": "Ver línea de tiempo",
+  "homeStreakMotivationStart": "Los momentos pequeños se vuelven hábitos con sentido.",
+  "homeStreakMotivationActive": "Has estado presente por ti cada día.",
+  "homeStreakMotivationMilestone": "Un día más y tu planta crece.",
+  "homeDaysStreakChip": "Racha de {streak} días",
+  "@homeDaysStreakChip": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNextMilestoneHint": "{days, plural, one{1 día más para {milestone} 🌱} other{{days} días más para {milestone} 🌱}}",
+  "@homeNextMilestoneHint": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "milestone": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyLetterBannerTitle": "Tu carta semanal",
+  "weeklyLetterScreenTitle": "Carta semanal",
+  "weeklyLetterWaitingMessage": "Sigue escribiendo — tu carta estará lista al final de la semana.",
+  "weeklyLetterErrorMessage": "No se pudo cargar tu carta. Revisa tu conexión e inténtalo de nuevo.",
+  "weeklyLetterRetry": "Reintentar carta semanal",
+  "weeklyLetterShowLess": "Ver menos",
+  "weeklyLetterReadMore": "Leer más",
+  "weeklyLetterEntriesChip": "{count} entradas",
+  "@weeklyLetterEntriesChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyLetterStreakChip": "🔥 Racha de {count} días",
+  "@weeklyLetterStreakChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalDayStreakLabel": "Racha de {count} días",
+  "@journalDayStreakLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalSearchHint": "Buscar entradas...",
+  "journalCardOptionsColorLabel": "color de tarjeta",
+  "journalCardOptionsPinLabel": "fijar esta entrada",
+  "journalCardOptionsDeleteLabel": "eliminar entrada",
+  "journalCardOptionsDeleteTitle": "¿Eliminar esta entrada?",
+  "journalCardOptionsDeleteMessage": "Se quitará de tu diario de forma permanente.",
+  "journalGridTitle": "tu diario",
+  "journalGridSubtitle": "una pequeña colección de tus días",
+  "journalEmptyStateTitle": "Aún no hay diario",
+  "journalGridEmptyMessage": "Toda historia empieza con una sola página.",
+  "journalActionFailedSnack": "No se pudo guardar ese cambio — inténtalo de nuevo.",
+  "timelineTitle": "Línea de tiempo",
+  "timelineFilterAllMoods": "Todos los ánimos",
+  "timelineFilterAllMonths": "Todos los meses",
+  "timelineNoResultsTitle": "Nada por aquí aún",
+  "timelineNoResultsMessage": "Prueba otro ánimo, mes o palabra de búsqueda.",
+  "timelineReflection1": "🌸 La primavera trajo muchos momentos de esperanza.",
+  "timelineReflection2": "🌙 Has recorrido un largo camino desde esos días.",
+  "timelineReflection3": "🍂 Tus días más calmados son cada vez más frecuentes.",
+  "timelineReflection4": "☀️ Cada entrada aquí es un pequeño acto de presentarte.",
+  "journalActivityBreathing": "tomó un respiro",
+  "journalActivityPuzzle": "jugó un puzzle",
+  "journalActivityDrawing": "hizo un dibujito",
+  "quotesScreenTitle": "Citas guardadas",
+  "quotesLoadingMessage": "Cargando citas guardadas...",
+  "quotesEmptyTitle": "Aún no hay citas guardadas",
+  "quotesEmptySubtitle": "Las citas que guardes se quedan aquí, en este dispositivo.",
+  "quotesDeleteTitle": "¿Eliminar cita?",
+  "quotesDeleteMessage": "Esto quitará la cita guardada.",
+  "quotesDeletedSnack": "Cita eliminada",
+  "quotesUndoAction": "Deshacer",
+  "quotesLoadErrorMessage": "Luna no pudo cargar tus citas guardadas ahora.",
+  "responseTryAgainButton": "Intentar de nuevo",
+  "responseGenericErrorMessage": "Algo salió mal de nuestro lado — intentémoslo otra vez.",
+  "responseGuestBlockedTitle": "Hagámoslo oficial",
+  "responseGuestBlockedMessage": "Me encantaría hablarlo contigo, pero primero necesitas una cuenta — solo toma un momento, y estaré aquí.",
+  "responseGuestBlockedButton": "Inicia sesión para hablar con Luna",
+  "responseShareButton": "Compartir",
+  "responseDoneLabel": "Listo",
+  "responseKeepChattingLabel": "Seguir conversando",
+  "responseMoodTagExpressing": "Expresando",
+  "responseMoodTagReflecting": "Reflexionando",
+  "responseMoodTagGrowing": "Creciendo",
+  "responseThinkingLabel": "Luna está pensando",
+  "responseShareCardHeading": "Luna dice",
+  "responseYourMoodLabel": "TU ÁNIMO",
+  "responseLunaSaysLabel": "LUNA DICE",
+  "responseSaveQuoteTooltip": "Guardar cita",
+  "responseCopiedToClipboardSnack": "Copiado al portapapeles 🌿",
+  "lunaSubtitle": "Tu compañera de journaling",
+  "afterFeelingPromptLabel": "¿Cómo te sientes después de esto?",
+  "afterFeelingCalmLabel": "Tranquilo",
+  "afterFeelingCalmMessage": "Gracias por hacerte un espacio.",
+  "afterFeelingLovedLabel": "Querido",
+  "afterFeelingLovedMessage": "Mereces todo ese cariño. Guárdalo.",
+  "afterFeelingBetterLabel": "Mejor",
+  "afterFeelingBetterMessage": "Gracias por tomarte un momento para reflexionar.",
+  "afterFeelingStillSadLabel": "Aún triste",
+  "afterFeelingStillSadMessage": "Está bien seguir sintiéndote así. Tómate tu tiempo y busca a alguien de confianza si quieres apoyo.",
+  "afterFeelingYouAreFeeling": "Te sientes {label}",
+  "@afterFeelingYouAreFeeling": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "afterFeelingTakeYourTime": "Tómate tu tiempo",
+  "afterFeelingTalkToLunaAgain": "Hablar otra vez con Luna",
+  "afterFeelingThankYouLuna": "Gracias, Luna",
+  "afterFeelingImOkay": "Estaré bien",
+  "moodChoicePrompt": "¿qué te vendría bien ahora?",
+  "moodChoiceSubPrompt": "lo que se sienta bien ahora",
+  "moodChoiceTalkSubtitle": "comparte lo que tienes en mente",
+  "moodChoiceBreatheTitle": "Respira con Luna",
+  "moodChoiceBreatheSubtitle": "una respiración lenta y guiada",
+  "moodChoiceDrawTitle": "Dibujo libre",
+  "moodChoiceDrawSubtitle": "sin presión, solo color",
+  "moodChoiceSudokuTitle": "Sudoku",
+  "moodChoiceSudokuSubtitle": "un puzzle pequeño y calmado",
+  "chatInputHint": "Comparte lo que tienes en mente...",
+  "chatEmptyStateMessage": "Hola, soy Luna 💜\nCuéntame cómo te sientes.",
+  "chatTypingLabel": "Luna está escribiendo",
+  "chatSessionEndGladMessage": "Me alegra que te hayas tomado un momento 💜",
+  "chatSessionEndSavedMessage": "Esta sesión se guardó en tu diario.",
+  "chatBackToHomeButton": "Volver al inicio",
+  "chatReportTitle": "¿Qué tiene de malo esta respuesta?",
+  "chatReportReasonOffensive": "Ofensiva o dañina",
+  "chatReportReasonInaccurate": "Inexacta o poco útil",
+  "chatReportReasonUncomfortable": "Me hizo sentir incómodo",
+  "chatReportReasonOther": "Otro",
+  "chatReportCommentHint": "¿Algo más que quieras contarnos? (opcional)",
+  "chatReportSubmitButton": "Enviar reporte",
+  "chatReportSuccessSnack": "Gracias, tu reporte fue enviado.",
+  "chatReportErrorSnack": "Algo salió mal — inténtalo de nuevo.",
+  "sudokuHowToPlayTitle": "Cómo jugar",
+  "sudokuHowToPlayMessage": "Llena cada fila, columna y cuadro 3x3 con los dígitos 1-9, sin repetir. Cambia a modo Candidato para anotar posibilidades, y activa el modo automático para que el juego limpie las notas por ti.",
+  "sudokuGotIt": "Entendido",
+  "sudokuNewGameMenuItem": "Nueva partida",
+  "sudokuDifficultyEasy": "Fácil",
+  "sudokuMistakesLabel": "Errores: {mistakes}/{max}",
+  "@sudokuMistakesLabel": {
+    "placeholders": {
+      "mistakes": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sudokuPausedLabel": "en pausa",
+  "sudokuDoneButton": "listo",
+  "sudokuOutcomeSuccessMessage": "¡Lo lograste! 🌟",
+  "sudokuOutcomeFailMessage": "No pasa nada, algunos puzzles son difíciles 🌱",
+  "sudokuResultSaveFailedNotice": "No se pudo guardar esta ronda en tu historial — no pasa nada, sigue jugando!",
+  "sudokuGenerationFailedMessage": "No se pudo armar un puzzle ahora.",
+  "sudokuOutcomeNewGameButton": "Nueva partida",
+  "sudokuOutcomeBackButton": "Atrás",
+  "sudokuAutoCandidateModeLabel": "Modo candidato automático",
+  "sudokuNormalModeLabel": "Normal",
+  "sudokuCandidateModeLabel": "Candidato",
+  "drawTopBarTitle": "dibujo libre",
+  "drawUndoButton": "deshacer",
+  "drawClearButton": "limpiar",
+  "drawSavedSnack": "Dibujo guardado en tu perfil",
+  "drawSaveErrorSnack": "No se pudo guardar tu dibujo — inténtalo en un momento.",
+  "drawTalkToLunaLink": "¿quieres hablar con luna ahora?",
+  "drawViewerTitle": "tu dibujo",
+  "profileTitle": "Mi perfil",
+  "profileSubtitle": "Amigo de Luna",
+  "profileGuestSubtitle": "Solo de visita como invitado",
+  "profileFallbackName": "Amigo",
+  "profileQuotesEmptySubtitle": "Las citas que guardes se quedan aquí, en este dispositivo.",
+  "profileSettingsSectionLabel": "AJUSTES",
+  "profileSettingsAppearance": "Apariencia",
+  "profileSettingsLanguage": "Idioma",
+  "languageChangeFailedSnack": "No se pudo cambiar el idioma — inténtalo de nuevo.",
+  "profileJournalDataSectionLabel": "DATOS DEL DIARIO",
+  "profileDeleteAllEntriesLabel": "Eliminar todas las entradas del diario",
+  "profileAccountSectionLabel": "CUENTA",
+  "profileDeleteAccountLabel": "Eliminar cuenta",
+  "accountDeleteTitle": "¿Eliminar tu cuenta de forma permanente?",
+  "accountDeleteMessage": "Esto elimina permanentemente tu cuenta y todo lo asociado — entradas del diario, citas, dibujos e historial de sudoku — de nuestros servidores y de este dispositivo. No se puede deshacer, y es distinto a eliminar solo tus entradas del diario.",
+  "accountDeleteConfirm": "Eliminar cuenta",
+  "accountDeleteFailedSnack": "No se pudo eliminar tu cuenta — inténtalo de nuevo.",
+  "profileDrawingsTitle": "Mis dibujos",
+  "profileDrawingsErrorSubtitle": "No se pudieron cargar tus dibujos ahora — vuelve en un rato.",
+  "profileDrawingsEmptySubtitle": "Tu creatividad tiene un hogar aquí.",
+  "profileDrawingDeletedSnack": "Dibujo eliminado",
+  "profileSudokuHistoryTitle": "Historial de Sudoku",
+  "profileSudokuHistoryErrorSubtitle": "No se pudo cargar tu historial de Sudoku ahora — vuelve en un rato.",
+  "profileSudokuHistoryEmptySubtitle": "Juega una partida de Sudoku para ver tus resultados aquí",
+  "profileSudokuResultDeletedSnack": "Resultado eliminado",
+  "profileSudokuRelativeToday": "Hoy",
+  "profileSudokuRelativeYesterday": "Ayer",
+  "profileSudokuSolvedIt": "Lo resolvió",
+  "profileSudokuGaveItAGo": "Lo intentó",
+  "profileSudokuRelativeDaysAgo": "{days, plural, one{hace 1 día} other{hace {days} días}}",
+  "@profileSudokuRelativeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSudokuMistakesCount": "{count, plural, one{1 error} other{{count} errores}}",
+  "@profileSudokuMistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breathingHeaderLabel": "Respira con Luna",
+  "breathingPhaseIn": "Inhala",
+  "breathingPhaseOut": "Exhala",
+  "breathingPhaseSecondsRemaining": "{seconds, plural, one{1 segundo} other{{seconds} segundos}}",
+  "@breathingPhaseSecondsRemaining": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "breathingConfigErrorMessage": "No se pudo cargar el ejercicio de respiración — intentémoslo de nuevo.",
+  "affirmationHeader": "Una palabra de Luna 💙",
+  "affirmationSubheader": "Una tarjeta personalizada solo para ti",
+  "affirmationSignature": "— Luna 🌿",
+  "affirmationNextCardButton": "Siguiente tarjeta ↻",
+  "affirmationPrimaryStartBreathing": "Empezar a respirar",
+  "affirmationPrimaryStartDrawing": "Empezar a dibujar",
+  "affirmationPrimaryPlaySudoku": "Jugar Sudoku",
+  "lunaCheckInTitle": "¿Te sientes un poco más ligero?",
+  "lunaCheckInSubtitle": "Estoy aquí si quieres hablar más.",
+  "lunaCheckInDismiss": "Por ahora estoy bien",
+  "streakCelebrationKeepGoingButton": "seguir",
+  "chatSendFailedMessages0": "Luna no puede responder ahora. ¿Lo intentamos en un minuto?",
+  "chatSendFailedMessages1": "Algo se interpuso y Luna no pudo responder. Otro intento en un minuto podría funcionar 🌙",
+  "chatSendFailedMessages2": "Ese mensaje no se envió. ¿Lo intentas de nuevo en un minuto?",
+  "chatSendFailedMessages3": "Luna tiene problemas para responder ahora. Inténtalo en breve.",
+  "chatSendFailedMessages4": "No hubo respuesta ahora. Espera un momento e inténtalo de nuevo 💜",
+  "streakCelebrationAffirmations0": "Toda una semana cuidándote. Luna lo notó 🌸",
+  "streakCelebrationAffirmations1": "Siete días eligiéndote, un pensamiento a la vez.",
+  "streakCelebrationAffirmations2": "Seguiste volviendo — ese es el secreto, en realidad.",
+  "streakCelebrationAffirmations3": "Luna se alegra de que sigas aquí, día tras día.",
+  "streakCelebrationAffirmations4": "Así se ve cuidarte. Sigue así.",
+  "streakCelebrationAffirmations5": "Una semana completa, con calma y honestidad. Vale la pena celebrarlo.",
+  "streakCelebrationNextMilestone": "{days} días hasta tu próximo hito",
+  "@streakCelebrationNextMilestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "streakCelebrationAllMilestonesReached": "Alcanzaste todos los hitos — ¡increíble!",
+  "streakCelebrationEyebrowLabel": "Días de racha",
+  "streakCelebrationProgressSemanticLabel": "Progreso hacia tu próximo hito",
+  "streakGrowthStageSeedLabel": "Semilla 🌱",
+  "streakGrowthStageSproutLabel": "Brote 🌿",
+  "streakGrowthStagePlantLabel": "Creciendo 🪴",
+  "streakGrowthStageBlossomLabel": "Flor 🌺",
+  "streakGrowthStageBloomingLabel": "En flor 🌸",
+  "authSuccessTitle": "¡Ya estás dentro!",
+  "authSuccessMessage": "Luna se alegra de que estés aquí.",
+  "startupErrorMessage": "Hmm, algo nos interrumpió mientras preparábamos todo.",
+  "startupErrorSubtext": "Inténtalo de nuevo en un momento.",
+  "startupErrorRetry": "Intentar de nuevo"
+}
