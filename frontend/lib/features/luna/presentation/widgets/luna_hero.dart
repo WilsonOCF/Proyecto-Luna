@@ -220,7 +220,7 @@ class LunaMoodQuickRow extends StatelessWidget {
       MoodType.angry: 'Enojado',
     };
     return SizedBox(
-      height: 150,
+      height: 128,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: moods.length,
@@ -228,7 +228,7 @@ class LunaMoodQuickRow extends StatelessWidget {
         itemBuilder: (context, i) => BouncyTap(
           onTap: () => pickMood(context, moods[i]),
           child: Container(
-            width: 110,
+            width: 94,
             padding: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
               color: primary.withValues(alpha: 0.10),
@@ -239,7 +239,7 @@ class LunaMoodQuickRow extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(moods[i].assetPath, width: 92, height: 92),
+                Image.asset(moods[i].assetPath, width: 74, height: 74),
                 const SizedBox(height: 6),
                 Text(
                   names[moods[i]] ?? '',
