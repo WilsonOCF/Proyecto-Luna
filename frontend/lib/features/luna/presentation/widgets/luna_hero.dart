@@ -211,8 +211,16 @@ class LunaMoodQuickRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = context.extra.primaryColor ?? AppColors.primary;
+    const names = {
+      MoodType.happy: 'Bien',
+      MoodType.calm: 'Tranquilo',
+      MoodType.neutral: 'Normal',
+      MoodType.sad: 'Triste',
+      MoodType.anxious: 'Ansioso',
+      MoodType.angry: 'Enojado',
+    };
     return SizedBox(
-      height: 72,
+      height: 122,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: moods.length,
@@ -220,16 +228,28 @@ class LunaMoodQuickRow extends StatelessWidget {
         itemBuilder: (context, i) => BouncyTap(
           onTap: () => pickMood(context, moods[i]),
           child: Container(
-            width: 68,
-            height: 68,
+            width: 92,
+            padding: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
               color: primary.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(AppSizes.borderRadiusLg),
               border: Border.all(
                   color: context.extra.borderColor ?? Colors.transparent),
             ),
-            alignment: Alignment.center,
-            child: Image.asset(moods[i].assetPath, width: 46, height: 46),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(moods[i].assetPath, width: 72, height: 72),
+                const SizedBox(height: 6),
+                Text(
+                  names[moods[i]] ?? '',
+                  style: ThemeTextStyles.labelMedium(context).copyWith(
+                    color: context.extra.primaryTextColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
