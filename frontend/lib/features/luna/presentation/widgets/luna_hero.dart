@@ -1,3 +1,6 @@
+import 'package:lueur/features/home/presentation/cubit/mood_cubit.dart';
+import 'package:lueur/core/injection/injection.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -159,6 +162,52 @@ class LunaMoodQuickRow extends StatelessWidget {
     });
   }
 
+  /// Lo que Luna dice primero según la carita elegida.
+  static const _greetings = {
+    MoodType.happy:
+        '¡Qué bonito verte así! 😊 Lo anoté en tu diario. ¿Qué salió bien hoy? Cuéntame para celebrarlo juntos.',
+    MoodType.calm:
+        'Qué rico sentirse tranquilo 🌿 Ya lo guardé en tu diario. ¿Qué te ayudó a estar así hoy?',
+    MoodType.neutral:
+        'Un día normal, ¿no? Lo anoté en tu diario. ¿Hay algo que te ronde la cabeza o solo pasabas a saludar?',
+    MoodType.sad:
+        'Lo siento, se nota que hoy pesa un poco 💜 Lo guardé en tu diario. Estoy aquí: ¿quieres contarme qué pasó? Si prefieres, también podemos respirar juntos un minuto.',
+    MoodType.anxious:
+        'Uy, se te nota tenso. Lo anoté en tu diario. ¿Quieres contarme qué te preocupa o prefieres que respiremos juntos un minuto primero?',
+    MoodType.angry:
+        'Entiendo, hay días que dan rabia. Ya lo guardé en tu diario. Suéltalo aquí, sin filtro: ¿qué pasó?',
+  };
+
+  static const _labels = {
+    MoodType.happy: 'Me siento bien',
+    MoodType.calm: 'Me siento tranquilo',
+    MoodType.neutral: 'Me siento normal',
+    MoodType.sad: 'Me siento triste',
+    MoodType.anxious: 'Me siento ansioso',
+    MoodType.angry: 'Me siento enojado',
+  };
+
+  /// Tocar una carita: guarda el ánimo en el Diario y abre el chat con
+  /// Luna hablando primero según cómo te sientes.
+  static Future<void> pickMood(BuildContext context, MoodType mood) async {
+    final router = GoRouter.of(context);
+    final userId = currentUserId(context);
+    await sl<MoodCubit>().addLocalEntry(
+      emoji: mood.emoji,
+      thoughts: _labels[mood] ?? 'Registré mi ánimo',
+    );
+    unawaited(router.push(AppRoutes.chat, extra: {
+      'userId': userId,
+      'emoji': mood.emoji,
+      'history': [
+        {
+          'role': 'assistant',
+          'content': _greetings[mood] ?? '¿Cómo estás? Cuéntame.'
+        },
+      ],
+    }));
+  }
+
   @override
   Widget build(BuildContext context) {
     final primary = context.extra.primaryColor ?? AppColors.primary;
@@ -169,7 +218,7 @@ class LunaMoodQuickRow extends StatelessWidget {
         itemCount: moods.length,
         separatorBuilder: (_, __) => const SizedBox(width: 10),
         itemBuilder: (context, i) => BouncyTap(
-          onTap: () => openChat(context, moods[i]),
+          onTap: () => pickMood(context, moods[i]),
           child: Container(
             width: 68,
             height: 68,
